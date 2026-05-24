@@ -531,6 +531,7 @@ nav.scrolled { border-color: var(--border); background: rgba(2,2,14,0.88); }
 .form-status { margin-top: 0.75rem; font-size: 0.72rem; font-family: 'Space Mono', monospace; letter-spacing: 0.05em; min-height: 1.2em; }
 .form-status.success { color: var(--success); }
 .form-status.error   { color: var(--error); }
+.form-status.info    { color: var(--accent2); }
 
 /* ── FOOTER ── */
 footer { border-top: 1px solid var(--border); padding: 2rem 2.5rem; display: flex; justify-content: space-between; align-items: center; font-family: 'Space Mono', monospace; font-size: 0.63rem; color: var(--muted2); letter-spacing: 0.06em; position: relative; z-index: 2; }

@@ -321,7 +321,7 @@ const statusEl  = document.getElementById('form-status');
 const submitBtn = document.getElementById('form-submit');
 
 if (form) {
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     const name    = document.getElementById('f-name').value.trim();
     const email   = document.getElementById('f-email').value.trim();
@@ -332,20 +332,38 @@ if (form) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setStatus('⚠ Please enter a valid email address.', 'error'); return; }
 
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Opening mail client…';
+    submitBtn.textContent = 'Sending...';
+    setStatus('Sending message, please wait...', 'info');
 
-    const body = encodeURIComponent(`Hello Jerome,\n\nMy name is ${name}.\n\n${message}\n\n---\nReply to: ${email}`);
-    const sub  = encodeURIComponent(subject || `Portfolio message from ${name}`);
+    try {
+      const response = await fetch("https://formspree.io/f/mpqnlggl", {
+        method: "POST",
+        body: new FormData(form),
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
 
-    setTimeout(() => {
-      window.location.href = `mailto:jemisa@sscrcan.edu.ph?subject=${sub}&body=${body}`;
-      setStatus('✓ Mail client opened — thank you for reaching out!', 'success');
-      form.reset();
+      if (response.ok) {
+        setStatus('✓ Message sent successfully! Thank you.', 'success');
+        form.reset();
+      } else {
+        const data = await response.json();
+        if (data.errors) {
+          setStatus('⚠ ' + data.errors.map(err => err.message).join(', '), 'error');
+        } else {
+          setStatus('⚠ Oops! There was a problem submitting your form.', 'error');
+        }
+      }
+    } catch (error) {
+      setStatus('⚠ Network error. Please check your connection and try again.', 'error');
+    } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Send Message →';
-    }, 500);
+    }
   });
 }
+
 function setStatus(msg, type) { statusEl.textContent = msg; statusEl.className = 'form-status ' + type; }
 
 /* ══════════════════════════════════════
