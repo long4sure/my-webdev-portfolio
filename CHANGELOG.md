@@ -13,10 +13,13 @@ This project uses [semantic versioning](https://semver.org/).
 - A month count in the About timeline that follows the visitor's date.
 - Scroll effects: the git branch line, header progress line, current chapter name, moving background, word-by-word About statement, heading reveals and the toolbox marquee. With reduced motion on, everything shows in its finished state.
 - Four project illustrations that play forward and backward with the scroll, and show complete without JavaScript.
+- Light and dark theme button. The choice is saved; without one, the site follows the system setting.
+- Command menu (Ctrl or Cmd + K, or the header button) to jump to a chapter, copy the email address, open LinkedIn or GitHub, or switch the theme.
+- Opening sequence, shown once per browser session.
 
 ### Changed
 
-- The home page shows the new design. The chapter menu, the theme button and the contact form are not built yet.
+- The home page shows the new design. The contact form is not built yet.
 
 ### Removed
 

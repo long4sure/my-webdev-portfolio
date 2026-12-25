@@ -127,15 +127,29 @@ export interface ChapterNames {
 export interface Labels {
   skip: string;
   brand: string;
+  /** Shown in the opening sequence. */
+  fullName: string;
   menu: string;
   menuAria: string;
   menuKey: string;
-  themeAria: string;
+  menuKeyApple: string;
+  themeToDark: string;
+  themeToLight: string;
   headerCta: string;
   paletteAria: string;
   palettePlaceholder: string;
   paletteInputAria: string;
   paletteHint: string;
+  /** Menu name for the first chapter, which has none of its own. */
+  menuStart: string;
+  menuChapter: string;
+  menuAction: string;
+  menuCopyEmail: string;
+  /** Goes before a contact link's label, as in "Open GitHub". */
+  menuOpenLink: string;
+  menuSwitchTheme: string;
+  menuNoResults: string;
+  emailCopied: string;
   photoAria: string;
   /** Goes before the client name or context, as in "For an insurance company". */
   projectFor: string;
@@ -173,15 +187,26 @@ export const site: SiteContent = {
   labels: {
     skip: "Skip to content",
     brand: "Jerome",
+    fullName: "Jerome Misa",
     menu: "Menu",
     menuAria: "Open the chapter menu",
     menuKey: "Ctrl K",
-    themeAria: "Switch to dark mode",
+    menuKeyApple: "⌘K",
+    themeToDark: "Switch to dark mode",
+    themeToLight: "Switch to light mode",
     headerCta: "Contact",
     paletteAria: "Chapter menu",
     palettePlaceholder: "Jump to a chapter or run an action",
     paletteInputAria: "Search chapters and actions",
     paletteHint: "Arrow keys to move, Enter to go, Esc to close",
+    menuStart: "Start",
+    menuChapter: "Chapter",
+    menuAction: "Action",
+    menuCopyEmail: "Copy email address",
+    menuOpenLink: "Open",
+    menuSwitchTheme: "Switch light or dark theme",
+    menuNoResults: "Nothing matches. Try “contact” or “theme”.",
+    emailCopied: "Email address copied",
     photoAria: "Photo placeholder",
     projectFor: "For",
     projectStack: "What it’s built with",

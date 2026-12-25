@@ -15,6 +15,11 @@ const GLOW_COLOURS: Record<string, [string, string]> = {
   contact: ["#E8A317", "#3A47C9"],
 };
 
+let currentChapterId = "";
+
+/** Section id of the chapter on screen. */
+export const getCurrentChapterId = () => currentChapterId;
+
 /** Header progress line, current chapter name in the menu button, and glow colours. */
 export function setupChapterStatus(): Unsubscribe {
   const progress = document.querySelector<HTMLElement>(".progress");
@@ -50,6 +55,7 @@ export function setupChapterStatus(): Unsubscribe {
       const index = Math.max(0, tops.findLastIndex((top) => probe >= top));
       if (index === current) return;
       current = index;
+      currentChapterId = sections[index].id;
       label.textContent = sections[index].dataset.chapter || defaultLabel;
       showGlow(sections[index].id);
     }),

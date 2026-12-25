@@ -153,7 +153,14 @@ body::before {
 .theme-toggle:hover { border-color: var(--ink); }
 .theme-toggle:focus-visible { outline: 3px solid var(--branch); outline-offset: 3px; }
 .theme-toggle svg { width: 1.1rem; height: 1.1rem; }
-.theme-toggle[data-mode="dark"] .moon, .theme-toggle[data-mode="light"] .sun { display: none; }
+/* The icon follows the same rules as the colours, so it is right from the first paint */
+.theme-toggle .sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
+}
+:root[data-theme="dark"] .theme-toggle .sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .moon { display: none; }
 .contact-details { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin: 1.75rem 0 0; font-family: var(--display); font-size: 1.05rem; }
 .contact-details a { color: var(--muted); text-underline-offset: .2em; }
 .contact-details a:hover { color: var(--ink); }
@@ -263,6 +270,10 @@ body::before {
 .il-strong { font-family: var(--display); font-size: 12px; font-weight: 700; fill: var(--ink); }
 .il-logo { font-family: var(--display); font-size: 12px; font-weight: 750; fill: #fff; }
 .il-btn { font-family: var(--display); font-size: 10.5px; font-weight: 700; fill: #1B2130; }
+@media (max-width: 700px) {
+  .il-text, .il-btn { font-size: 13px; }
+  .il-strong, .il-logo { font-size: 14px; }
+}
 .il-dest { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; transition: fill .3s, stroke .3s; }
 .il-dest.hit { fill: var(--branch); stroke: var(--branch); }
 .il-panel { fill: none; stroke: var(--ink); stroke-width: 1.5; }

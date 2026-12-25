@@ -1,4 +1,5 @@
 import Background from "@/components/Background";
+import Boot from "@/components/Boot";
 import CommandPalette from "@/components/CommandPalette";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -14,6 +15,7 @@ import Value from "@/components/chapters/Value";
 export default function Home() {
   return (
     <>
+      <Boot />
       <Background />
       <Header />
       <CommandPalette />

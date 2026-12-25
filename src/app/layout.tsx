@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Source_Serif_4 } from "next/font/google";
 import { site } from "@/content/site";
+import { beforePaintScript } from "@/lib/beforePaint";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
@@ -31,8 +32,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // "no-boot" starts the hero animation at once; the boot intro is not built yet.
-    <html lang="en" className={`no-boot ${display.variable} ${text.variable}`}>
+    // The script below changes <html> before React starts, hence suppressHydrationWarning.
+    <html lang="en" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: beforePaintScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );
