@@ -8,10 +8,13 @@ This project uses [semantic versioning](https://semver.org/).
 
 - Next.js project with the App Router and TypeScript, exported as a static site.
 - Site content in one typed file, `src/content/site.ts`.
+- The new design as a static page: every chapter, the header, footer and background, with light and dark colours.
+- Bricolage Grotesque and Source Serif 4, served from the site itself.
+- A month count in the About timeline that follows the visitor's date.
 
 ### Changed
 
-- The home page is a placeholder while the new design is built.
+- The home page shows the new design. Scroll effects, illustrations, the chapter menu, the theme button and the contact form are not built yet.
 
 ### Removed
 

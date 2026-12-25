@@ -1,6 +1,5 @@
 /**
  * Every piece of text on the site lives here.
- * Search for "TODO" to find what still needs filling in.
  */
 
 export interface Hero {
@@ -109,7 +108,45 @@ export interface Contact {
   form: ContactForm;
 }
 
+/** Page title and description, for the browser tab and search engines. */
+export interface Meta {
+  title: string;
+  description: string;
+}
+
+/** Chapter names shown in the header menu. Projects use their own `name`. */
+export interface ChapterNames {
+  about: string;
+  value: string;
+  process: string;
+  toolbox: string;
+  contact: string;
+}
+
+/** Short interface labels that are not part of the story. */
+export interface Labels {
+  skip: string;
+  brand: string;
+  menu: string;
+  menuAria: string;
+  menuKey: string;
+  themeAria: string;
+  headerCta: string;
+  paletteAria: string;
+  palettePlaceholder: string;
+  paletteInputAria: string;
+  paletteHint: string;
+  photoAria: string;
+  /** Goes before the client name or context, as in "For an insurance company". */
+  projectFor: string;
+  projectStack: string;
+  footer: string;
+}
+
 export interface SiteContent {
+  meta: Meta;
+  chapters: ChapterNames;
+  labels: Labels;
   hero: Hero;
   about: About;
   value: Value;
@@ -120,6 +157,37 @@ export interface SiteContent {
 }
 
 export const site: SiteContent = {
+  meta: {
+    title: "Jerome, frontend and fullstack developer",
+    description: "Jerome builds dashboards, websites and integrations from an empty repo to production.",
+  },
+
+  chapters: {
+    about: "About me",
+    value: "What I do",
+    process: "How I work",
+    toolbox: "Toolbox",
+    contact: "Contact",
+  },
+
+  labels: {
+    skip: "Skip to content",
+    brand: "Jerome",
+    menu: "Menu",
+    menuAria: "Open the chapter menu",
+    menuKey: "Ctrl K",
+    themeAria: "Switch to dark mode",
+    headerCta: "Contact",
+    paletteAria: "Chapter menu",
+    palettePlaceholder: "Jump to a chapter or run an action",
+    paletteInputAria: "Search chapters and actions",
+    paletteHint: "Arrow keys to move, Enter to go, Esc to close",
+    photoAria: "Photo placeholder",
+    projectFor: "For",
+    projectStack: "What it’s built with",
+    footer: "© 2026 Jerome Misa. Built with Claude and Claude Code.",
+  },
+
   hero: {
     lines: ["I’m Jerome.", "I build the software", "a business runs on."],
     intro: "Frontend and fullstack developer at Phoenix Evolution. I take products from an empty repo to production, from dashboards to websites to integrations, and ship them in small, reviewed steps.",
@@ -132,8 +200,6 @@ export const site: SiteContent = {
     since: "2026-06-15",
     statement: "I graduated in June 2026 and joined Phoenix Evolution the same month. Since then I’ve worked across four production systems: a payments dashboard, an insurance platform, an ad-conversion API and client reporting. I write things down, I ship in small steps, and when something is wrong I stop and fix it.",
     timeline: [
-      // TODO: add when and where the award was given.
-      { when: "TODO", what: "Best Prototype award", where: "TODO" },
       { when: "June 2026", what: "Graduated, BS Information Technology", where: "San Sebastian College – Recoletos, Canlubang" },
       { when: "June 2026", what: "Joined Phoenix Evolution", where: "Frontend and fullstack developer" },
       { when: "Today", what: "{months} months in, four production systems", where: "Based in Calamba City, Philippines" },
@@ -219,7 +285,7 @@ export const site: SiteContent = {
       ],
       highlights: [
         "Client data isolated with row-level security",
-        "Correctness held ahead of the deadline",
+        "Isolation checked before each client goes live",
       ],
       stack: ["Metabase", "Aurora PostgreSQL", "Row-level security", "Caddy reverse proxy"],
     },
@@ -267,7 +333,7 @@ export const site: SiteContent = {
       fields: [
         { name: "name", type: "text", label: "Your Name *", placeholder: "Juan dela Cruz", required: true },
         { name: "email", type: "email", label: "Email Address *", placeholder: "you@example.com", required: true },
-        { name: "subject", type: "text", label: "Subject", placeholder: "Job opportunity / Collaboration / Just saying hi", required: false },
+        { name: "subject", type: "text", label: "Subject", placeholder: "What is it about?", required: false },
         { name: "message", type: "textarea", label: "Message *", placeholder: "Tell me a bit about yourself and what you'd like to discuss…", required: true },
       ],
     },
