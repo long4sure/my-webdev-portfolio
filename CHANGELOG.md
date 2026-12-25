@@ -12,10 +12,11 @@ This project uses [semantic versioning](https://semver.org/).
 - Bricolage Grotesque and Source Serif 4, served from the site itself.
 - A month count in the About timeline that follows the visitor's date.
 - Scroll effects: the git branch line, header progress line, current chapter name, moving background, word-by-word About statement, heading reveals and the toolbox marquee. With reduced motion on, everything shows in its finished state.
+- Four project illustrations that play forward and backward with the scroll, and show complete without JavaScript.
 
 ### Changed
 
-- The home page shows the new design. Illustrations, the chapter menu, the theme button and the contact form are not built yet.
+- The home page shows the new design. The chapter menu, the theme button and the contact form are not built yet.
 
 ### Removed
 
