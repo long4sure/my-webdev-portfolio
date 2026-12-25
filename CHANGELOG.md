@@ -16,6 +16,8 @@ This project uses [semantic versioning](https://semver.org/).
 - Light and dark theme button. The choice is saved; without one, the site follows the system setting.
 - Command menu (Ctrl or Cmd + K, or the header button) to jump to a chapter, copy the email address, open LinkedIn or GitHub, or switch the theme.
 - Opening sequence, shown once per browser session.
+- JCM logo in the header, a framed portrait with floating badges, and three stats that count up in the hero.
+- Space theme for dark mode: deep navy, lime accent, stars with depth, a few that twinkle, and an occasional shooting star.
 
 ### Changed
 

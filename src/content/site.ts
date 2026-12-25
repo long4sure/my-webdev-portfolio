@@ -5,7 +5,9 @@
 export interface Hero {
   lines: string[];
   intro: string;
-  photo: string;
+  photo: { alt: string; badges: string[] };
+  /** Counted up when the page opens. */
+  stats: { value: number; suffix?: string; label: string }[];
   cue: string;
 }
 
@@ -126,7 +128,8 @@ export interface ChapterNames {
 /** Short interface labels that are not part of the story. */
 export interface Labels {
   skip: string;
-  brand: string;
+  /** Name of the logo link, for screen readers. */
+  logoAria: string;
   /** Shown in the opening sequence. */
   fullName: string;
   menu: string;
@@ -150,7 +153,6 @@ export interface Labels {
   menuSwitchTheme: string;
   menuNoResults: string;
   emailCopied: string;
-  photoAria: string;
   /** Goes before the client name or context, as in "For an insurance company". */
   projectFor: string;
   projectStack: string;
@@ -186,7 +188,7 @@ export const site: SiteContent = {
 
   labels: {
     skip: "Skip to content",
-    brand: "Jerome",
+    logoAria: "Jerome Misa, back to the top",
     fullName: "Jerome Misa",
     menu: "Menu",
     menuAria: "Open the chapter menu",
@@ -207,7 +209,6 @@ export const site: SiteContent = {
     menuSwitchTheme: "Switch light or dark theme",
     menuNoResults: "Nothing matches. Try “contact” or “theme”.",
     emailCopied: "Email address copied",
-    photoAria: "Photo placeholder",
     projectFor: "For",
     projectStack: "What it’s built with",
     footer: "© 2026 Jerome Misa. Built with Claude and Claude Code.",
@@ -216,7 +217,15 @@ export const site: SiteContent = {
   hero: {
     lines: ["I’m Jerome.", "I build the software", "a business runs on."],
     intro: "Frontend and fullstack developer at Phoenix Evolution. I take products from an empty repo to production, from dashboards to websites to integrations, and ship them in small, reviewed steps.",
-    photo: "[photo]",
+    photo: {
+      alt: "Portrait of Jerome Misa",
+      badges: ["Next.js", "TypeScript", "AWS", "Claude Code"],
+    },
+    stats: [
+      { value: 80000, suffix: "+", label: "rows in one Excel export" },
+      { value: 4, label: "production systems" },
+      { value: 4, label: "ad platforms connected" },
+    ],
     cue: "Scroll to read the story",
   },
 
