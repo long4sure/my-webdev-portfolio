@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import ToolLogo from "@/components/ToolLogo";
 import { site } from "@/content/site";
 
 /** The tools three times over, so the row is long enough to scroll sideways. */
@@ -33,7 +34,10 @@ export default function Toolbox() {
             <h3>{group.name}</h3>
             <ul className="chips">
               {group.items.map((item) => (
-                <li key={item} className={group.ai?.includes(item) ? "chip ai" : "chip"}>{item}</li>
+                <li key={item} className={group.ai?.includes(item) ? "chip ai" : "chip"}>
+                  <ToolLogo name={item} />
+                  {item}
+                </li>
               ))}
             </ul>
           </div>

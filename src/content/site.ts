@@ -94,12 +94,30 @@ export interface FormField {
   label: string;
   placeholder: string;
   required: boolean;
+  autoComplete?: string;
+  /** Shown under the field when it is left empty. */
+  requiredMessage?: string;
+  /** Shown under the field when the value has the wrong format. */
+  invalidMessage?: string;
 }
 
 export interface ContactForm {
   /** Formspree endpoint. */
   endpoint: string;
+  /** Name of the form, for screen readers. */
+  aria: string;
   fields: FormField[];
+  submit: string;
+  submitting: string;
+  status: {
+    sending: string;
+    success: string;
+    /** Required fields are empty. */
+    incomplete: string;
+    /** Formspree refused the message or had a problem. */
+    failed: string;
+    offline: string;
+  };
 }
 
 export interface Contact {
@@ -364,12 +382,22 @@ export const site: SiteContent = {
     ],
     form: {
       endpoint: "https://formspree.io/f/mpqnlggl",
+      aria: "Send a message",
       fields: [
-        { name: "name", type: "text", label: "Your Name *", placeholder: "Juan dela Cruz", required: true },
-        { name: "email", type: "email", label: "Email Address *", placeholder: "you@example.com", required: true },
+        { name: "name", type: "text", label: "Your Name *", placeholder: "Juan dela Cruz", required: true, autoComplete: "name", requiredMessage: "Please enter your name." },
+        { name: "email", type: "email", label: "Email Address *", placeholder: "you@example.com", required: true, autoComplete: "email", requiredMessage: "Please enter your email address.", invalidMessage: "Please enter a valid email address." },
         { name: "subject", type: "text", label: "Subject", placeholder: "What is it about?", required: false },
-        { name: "message", type: "textarea", label: "Message *", placeholder: "Tell me a bit about yourself and what you'd like to discuss…", required: true },
+        { name: "message", type: "textarea", label: "Message *", placeholder: "Tell me a bit about yourself and what you'd like to discuss…", required: true, requiredMessage: "Please write a message." },
       ],
+      submit: "Send Message →",
+      submitting: "Sending...",
+      status: {
+        sending: "Sending message, please wait...",
+        success: "Message sent successfully! Thank you.",
+        incomplete: "Please fill in all required fields.",
+        failed: "There was a problem submitting your form.",
+        offline: "Network error. Please check your connection and try again.",
+      },
     },
   },
 };

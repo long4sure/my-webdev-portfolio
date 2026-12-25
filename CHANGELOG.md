@@ -19,9 +19,13 @@ This project uses [semantic versioning](https://semver.org/).
 - JCM logo in the header, a framed portrait with floating badges, and three stats that count up in the hero.
 - Space theme for dark mode: deep navy, lime accent, stars with depth, a few that twinkle, and an occasional shooting star.
 
+- Tech logos on the Toolbox chips, with a soft highlight on hover.
+- Contact form that sends to Formspree, checks the fields first, keeps what was typed if sending fails, and still works without JavaScript.
+
 ### Changed
 
-- The home page shows the new design. The contact form is not built yet.
+- The home page shows the new design.
+- Darker grey text in light mode, so it is easier to read over the coloured background.
 
 ### Removed
 
