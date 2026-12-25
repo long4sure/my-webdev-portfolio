@@ -1,0 +1,275 @@
+/**
+ * Every piece of text on the site lives here.
+ * Search for "TODO" to find what still needs filling in.
+ */
+
+export interface Hero {
+  lines: string[];
+  intro: string;
+  photo: string;
+  cue: string;
+}
+
+export interface TimelineItem {
+  when: string;
+  /** May contain {months}, counted from `About.since`. */
+  what: string;
+  where: string;
+}
+
+export interface About {
+  title: string;
+  /** Start date at Phoenix Evolution, as YYYY-MM-DD. */
+  since: string;
+  statement: string;
+  timeline: TimelineItem[];
+}
+
+export interface TextItem {
+  title: string;
+  text: string;
+}
+
+export interface Value {
+  title: string;
+  intro: string;
+  items: TextItem[];
+}
+
+export type IllustrationType =
+  | "dashboard"
+  | "reskin"
+  | "conversions"
+  | "reporting";
+
+export interface Project {
+  name: string;
+  tag: string;
+  /** Leave empty until the client is cleared for public use; `context` is shown instead. */
+  clientName: string;
+  context: string;
+  illustration: { type: IllustrationType; caption: string };
+  title: string;
+  body: string[];
+  highlights: string[];
+  stack: string[];
+}
+
+export interface Process {
+  title: string;
+  intro: string;
+  outro: string;
+  steps: TextItem[];
+}
+
+export interface ToolGroup {
+  name: string;
+  items: string[];
+  /** Items to highlight as AI tools. */
+  ai?: string[];
+}
+
+export interface Toolbox {
+  title: string;
+  intro: string;
+  groups: ToolGroup[];
+}
+
+export interface ContactDetail {
+  text: string;
+  href: string;
+}
+
+export interface ContactLink {
+  label: string;
+  href: string;
+  primary?: boolean;
+  external?: boolean;
+}
+
+export interface FormField {
+  name: "name" | "email" | "subject" | "message";
+  type: "text" | "email" | "textarea";
+  label: string;
+  placeholder: string;
+  required: boolean;
+}
+
+export interface ContactForm {
+  /** Formspree endpoint. */
+  endpoint: string;
+  fields: FormField[];
+}
+
+export interface Contact {
+  title: string;
+  text: string;
+  details: ContactDetail[];
+  links: ContactLink[];
+  form: ContactForm;
+}
+
+export interface SiteContent {
+  hero: Hero;
+  about: About;
+  value: Value;
+  projects: Project[];
+  process: Process;
+  toolbox: Toolbox;
+  contact: Contact;
+}
+
+export const site: SiteContent = {
+  hero: {
+    lines: ["I’m Jerome.", "I build the software", "a business runs on."],
+    intro: "Frontend and fullstack developer at Phoenix Evolution. I take products from an empty repo to production, from dashboards to websites to integrations, and ship them in small, reviewed steps.",
+    photo: "[photo]",
+    cue: "Scroll to read the story",
+  },
+
+  about: {
+    title: "About me",
+    since: "2026-06-15",
+    statement: "I graduated in June 2026 and joined Phoenix Evolution the same month. Since then I’ve worked across four production systems: a payments dashboard, an insurance platform, an ad-conversion API and client reporting. I write things down, I ship in small steps, and when something is wrong I stop and fix it.",
+    timeline: [
+      // TODO: add when and where the award was given.
+      { when: "TODO", what: "Best Prototype award", where: "TODO" },
+      { when: "June 2026", what: "Graduated, BS Information Technology", where: "San Sebastian College – Recoletos, Canlubang" },
+      { when: "June 2026", what: "Joined Phoenix Evolution", where: "Frontend and fullstack developer" },
+      { when: "Today", what: "{months} months in, four production systems", where: "Based in Calamba City, Philippines" },
+    ],
+  },
+
+  value: {
+    title: "What I can do for your business",
+    intro: "Most of my work sits where a business makes or measures money: payments, sales, marketing and reporting.",
+    items: [
+      { title: "Build it from zero", text: "Dashboards and web apps, from project setup to the last screen, ready for real users." },
+      { title: "Move it without breaking it", text: "Migrate and host apps on AWS with staged cutovers and a way back if anything goes wrong." },
+      { title: "Make sure no data goes missing", text: "Connect marketing and reporting systems, and catch the quiet bugs that lose conversions or leak data." },
+      { title: "Leave it easy to hand over", text: "READMEs, changelogs and open-question logs, so the next person isn’t guessing." },
+    ],
+  },
+
+  projects: [
+    {
+      name: "Payments",
+      tag: "Fintech",
+      clientName: "",
+      context: "a payment orchestration company",
+      illustration: { type: "dashboard", caption: "The dashboard comes together, then exports every row." },
+      title: "A payments dashboard, built from an empty repo",
+      body: [
+        "Staff needed one place to watch transactions, help customers and pull reports. I built the whole frontend myself: project setup, brand theming, a full component library, secure login and every screen.",
+        "It ships as versioned releases, each one tested on staging before it reaches production.",
+      ],
+      highlights: [
+        "Excel exports of 80,000+ transactions, straight from the browser",
+        "Role-based access, with sessions that expire safely and tell people why",
+        "A changelog for every release, so the team always knows what changed",
+      ],
+      stack: ["Next.js 16 App Router", "Tailwind CSS v4", "JWT auth with httpOnly cookies", "Role-based routing", "AWS Amplify, staging and production"],
+    },
+    {
+      name: "Insurance",
+      tag: "Insurance",
+      clientName: "",
+      context: "an insurance company",
+      illustration: { type: "reskin", caption: "Same layout, three brands. Only the tokens change." },
+      title: "An insurance platform, moved and rebuilt",
+      body: [
+        "I moved a live sales app from Vercel to AWS with a staged cutover and a rollback plan. It shipped as version 2.0 with a new dashboard.",
+        "Now I’m building their new public website and ad landing pages on one config-driven front end, so a new brand is a new set of design tokens, not a new codebase.",
+      ],
+      highlights: [
+        "A hosting migration with a way back at every stage",
+        "One shared component library for the website and every landing page",
+        "Re-skinnable for future brands through design tokens",
+      ],
+      stack: ["Next.js and React", "TypeScript", "Tailwind CSS", "AWS Amplify", "DNS and SSL cutover"],
+    },
+    {
+      name: "Ad conversions",
+      tag: "Marketing",
+      clientName: "",
+      context: "several marketing clients",
+      illustration: { type: "conversions", caption: "One sale reaches four ad platforms. The duplicate doesn’t." },
+      title: "Ad conversions that actually arrive",
+      body: [
+        "A Flask API receives payment events and reports conversions to Google, TikTok, Meta and Bing. My job is making sure every conversion counts.",
+        "That means reviewing code for silent failures, like deduplication keys that quietly merge many sales into one, and setting up the cloud infrastructure behind it.",
+      ],
+      highlights: [
+        "Integrations verified end to end across four ad platforms",
+        "Code reviews that find costly bugs before they waste ad spend",
+        "AWS infrastructure set up and documented, including private databases",
+      ],
+      stack: ["Python and Flask", "Google Ads, Meta, TikTok and Bing APIs", "AWS EC2", "AWS RDS", "WSL2 local test environments"],
+    },
+    {
+      name: "Reporting",
+      tag: "Data",
+      clientName: "",
+      context: "reporting clients on a shared platform",
+      illustration: { type: "reporting", caption: "One shared table becomes separate, locked views per client." },
+      title: "Reporting where each client sees only their own numbers",
+      body: [
+        "I onboarded clients onto a shared Metabase instance, with each one isolated from the others at the database level.",
+        "I checked the row-level security before each client went live, and held the next onboarding until it was right.",
+      ],
+      highlights: [
+        "Client data isolated with row-level security",
+        "Correctness held ahead of the deadline",
+      ],
+      stack: ["Metabase", "Aurora PostgreSQL", "Row-level security", "Caddy reverse proxy"],
+    },
+  ],
+
+  process: {
+    title: "How I ship: AI-assisted, human-reviewed",
+    intro: "I use Claude throughout my work, so things move faster. Every change still goes through me before it goes anywhere.",
+    outro: "The result is faster delivery, and a history anyone can follow.",
+    steps: [
+      { title: "Plan with Claude", text: "Architecture, edge cases and the order of work, settled in conversation before any code." },
+      { title: "Split it small", text: "Each task becomes a few short steps that are easy to review." },
+      { title: "Build with Claude Code", text: "Implementation in VS Code, one step at a time." },
+      { title: "Review and commit", text: "I read every change, test it, and commit it with a clear message." },
+      { title: "One pull request per task", text: "Pushed to the task branch, reviewed by the team, merged when it’s right." },
+    ],
+  },
+
+  toolbox: {
+    title: "Toolbox",
+    intro: "What I reach for day to day.",
+    groups: [
+      { name: "Frontend", items: ["Next.js", "React", "JavaScript", "TypeScript", "Tailwind CSS", "HTML", "CSS", "Bootstrap"] },
+      { name: "Backend and data", items: ["Python", "Flask", "Aurora PostgreSQL", "Metabase", "PHP", "REST APIs", "MySQL", "MariaDB"] },
+      { name: "Cloud", items: ["AWS Amplify", "AWS EC2", "AWS RDS"] },
+      { name: "Workflow", items: ["Claude", "Claude Code", "VS Code", "Bitbucket", "Postman", "WSL2", "Git", "GitHub"], ai: ["Claude", "Claude Code"] },
+    ],
+  },
+
+  contact: {
+    title: "Got something to build?",
+    text: "Have a question about my work, or something you want to talk through? Send me a message.",
+    details: [
+      { text: "jeromemisa2020@gmail.com", href: "mailto:jeromemisa2020@gmail.com" },
+      { text: "+63 961 497 5156", href: "tel:+639614975156" },
+    ],
+    links: [
+      { label: "Email me", href: "mailto:jeromemisa2020@gmail.com", primary: true },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/jerome-misa-16a555398/", external: true },
+      { label: "GitHub", href: "https://github.com/long4sure", external: true },
+      { label: "Download my CV", href: "https://drive.google.com/file/d/1S9NKXRCo9_BPJKUCw-F2o93Kf7qMlbwp/view?usp=sharing", external: true },
+    ],
+    form: {
+      endpoint: "https://formspree.io/f/mpqnlggl",
+      fields: [
+        { name: "name", type: "text", label: "Your Name *", placeholder: "Juan dela Cruz", required: true },
+        { name: "email", type: "email", label: "Email Address *", placeholder: "you@example.com", required: true },
+        { name: "subject", type: "text", label: "Subject", placeholder: "Job opportunity / Collaboration / Just saying hi", required: false },
+        { name: "message", type: "textarea", label: "Message *", placeholder: "Tell me a bit about yourself and what you'd like to discuss…", required: true },
+      ],
+    },
+  },
+};
