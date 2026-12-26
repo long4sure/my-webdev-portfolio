@@ -4,6 +4,16 @@ This project uses [semantic versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Browser tests for the built site, run with `npm test`.
+- Guides in `docs/`: architecture, content, deployment, decisions and testing.
+- Project rules in `AGENTS.md`.
+
+### Changed
+
+- The README shows the site and links to the guides.
+
 ## [2.0.1] - 2026-12-26
 
 ### Added
