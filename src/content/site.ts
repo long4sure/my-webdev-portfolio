@@ -135,10 +135,35 @@ export interface Contact {
   form: ContactForm;
 }
 
-/** Page title and description, for the browser tab and search engines. */
+/** What search engines and link previews show. */
 export interface Meta {
+  /** Live address, without a slash at the end. */
+  url: string;
   title: string;
   description: string;
+  /** Image for link previews, 1200 by 630, in public/. */
+  preview: { src: string; alt: string };
+}
+
+/** Facts about me for search engines, as structured data. */
+export interface Person {
+  name: string;
+  image: string;
+  jobTitle: string;
+  employer: string;
+  school: string;
+  city: string;
+  /** Two-letter code. */
+  country: string;
+  /** Labels of the contact links that are my own profiles. */
+  profiles: string[];
+}
+
+export interface NotFound {
+  metaTitle: string;
+  title: string;
+  text: string;
+  link: string;
 }
 
 /** Chapter names shown in the header menu. Projects use their own `name`. */
@@ -246,6 +271,8 @@ export interface Extras {
 
 export interface SiteContent {
   meta: Meta;
+  person: Person;
+  notFound: NotFound;
   chapters: ChapterNames;
   labels: Labels;
   hero: Hero;
@@ -260,8 +287,31 @@ export interface SiteContent {
 
 export const site: SiteContent = {
   meta: {
+    url: "https://jeromemisa.jcmd.online",
     title: "Jerome Misa | Frontend and Fullstack Developer",
-    description: "Jerome builds dashboards, websites and integrations from an empty repo to production.",
+    description: "Jerome Misa is a frontend and fullstack developer in Calamba City, Philippines. He builds dashboards, websites and integrations from an empty repo to production.",
+    preview: {
+      src: "/images/link-preview.jpg",
+      alt: "Jerome Misa, Frontend and Fullstack Developer, next to his portrait and logo on a starry dark background",
+    },
+  },
+
+  person: {
+    name: "Jerome Misa",
+    image: "/images/jerome-misa-960.webp",
+    jobTitle: "Frontend and Fullstack Developer",
+    employer: "Phoenix Evolution",
+    school: "San Sebastian College – Recoletos, Canlubang",
+    city: "Calamba City",
+    country: "PH",
+    profiles: ["LinkedIn", "GitHub"],
+  },
+
+  notFound: {
+    metaTitle: "Page not found | Jerome Misa",
+    title: "This page has a bug",
+    text: "Or it never existed. Either way, there is nothing to see here.",
+    link: "Go to the home page",
   },
 
   chapters: {
@@ -308,7 +358,7 @@ export const site: SiteContent = {
   },
 
   hero: {
-    lines: ["I’m Jerome.", "I build the software", "a business runs on."],
+    lines: ["I’m Jerome Misa.", "I build the software", "a business runs on."],
     intro: "Frontend and fullstack developer at Phoenix Evolution. I take products from an empty repo to production, from dashboards to websites to integrations, and ship them in small, reviewed steps.",
     photo: {
       alt: "Portrait of Jerome Misa",

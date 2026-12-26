@@ -4,6 +4,8 @@ This project uses [semantic versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-26
+
 ### Added
 
 - Next.js project with the App Router and TypeScript, exported as a static site.
@@ -18,7 +20,6 @@ This project uses [semantic versioning](https://semver.org/).
 - Opening sequence, shown once per browser session.
 - New logo in the header, a framed portrait with floating badges, and three stats that count up in the hero.
 - Space theme for dark mode: deep navy, lime accent, stars with depth, a few that twinkle, and an occasional shooting star.
-
 - Browser and phone icons made from the new logo.
 - Floating top bar with the name beside the logo, which turns smaller and more solid with the scroll. On wide screens, its progress line has a dot for each chapter that shows the name and jumps there.
 - Footer with links to the chapters and contact details, the local time in Calamba City, a back to top button, and a large name that fills with colour at the end of the page.
@@ -29,12 +30,17 @@ This project uses [semantic versioning](https://semver.org/).
 - Bug hunt: five small bugs hide in the chapters. Squashing them shows the progress, and a card with confetti after the fifth. The progress is saved in the browser.
 - Small terminal with its own commands, opened from the command menu, the footer or the backtick key.
 - The tab title asks visitors to come back while they are on another tab.
+- Search and link preview details: canonical address, Open Graph and Twitter tags, structured data about me, a sitemap and robots.txt.
+- Link preview image in the dark space theme.
+- 404 page with a bug on it.
+- Automatic deployment to GitHub Pages when `main` changes.
 - Contact form that sends to Formspree, checks the fields first, keeps what was typed if sending fails, and still works without JavaScript.
 
 ### Changed
 
 - The home page shows the new design.
 - The year in the footer is set when the site is built.
+- The headline now says my full name.
 - The page title is now "Jerome Misa | Frontend and Fullstack Developer".
 - Darker grey text in light mode, so it is easier to read over the coloured background.
 

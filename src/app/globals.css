@@ -369,7 +369,7 @@ body::before {
 
 /* ============ Process ============ */
 .process-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3.5rem; align-items: center; min-height: calc(100svh - 12rem); }
-.outro { margin: 1.5rem 0 0; font-style: italic; max-width: 30rem; }
+.outro { margin: 1.5rem 0 0; font-family: var(--font-source-serif-italic), Georgia, serif; font-style: italic; max-width: 30rem; }
 .steps { list-style: none; padding: 0; margin: 0; }
 .step { display: grid; grid-template-columns: 2.4rem 1fr; gap: .2rem 1rem; padding: 1.05rem 0; border-top: 1px solid var(--line); transition: opacity .35s; }
 .step:last-child { border-bottom: 1px solid var(--line); }
@@ -631,7 +631,8 @@ html.no-boot .boot { display: none; }
 .bug[data-bug="conversions"] { right: 9%; top: 14px; --lean: 158deg; }
 .bug[data-bug="toolbox"] { left: 58%; bottom: 14px; --tone: var(--bug-b); --lean: 20deg; }
 .bug[data-bug="contact"] { left: 12%; bottom: 14px; --lean: -70deg; }
-.bug svg { width: 38px; height: 38px; overflow: visible; transform: rotate(var(--lean)); }
+.bug svg { width: 38px; height: 38px; }
+.bug svg, .lost-bug svg { overflow: visible; transform: rotate(var(--lean)); }
 .bug-legs { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; }
 .bug-head, .bug-spots { fill: #14182A; }
 .bug-head { stroke: var(--ink); }
@@ -641,7 +642,7 @@ html.no-boot .boot { display: none; }
 .bug.squashed { pointer-events: none; opacity: 0; }
 @media (scripting: none) { .bug { display: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  .bug svg { animation: bugWiggle 7s ease-in-out infinite; }
+  .bug svg, .lost-bug svg { animation: bugWiggle 7s ease-in-out infinite; }
   .bug[data-bug="value"] svg { animation-delay: -2s; }
   .bug[data-bug="toolbox"] svg { animation-delay: -4.5s; }
   .bug.squashed { animation: bugSquash .55s ease-out; }
@@ -684,6 +685,12 @@ html.no-boot .boot { display: none; }
 .finale-close, .terminal-head button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: 7px; background: transparent; color: var(--ink); font: inherit; font-size: 1.4rem; line-height: 1; cursor: pointer; }
 .finale-close { position: absolute; right: .4rem; top: .4rem; }
 .finale-close:hover, .terminal-head button:hover { background: var(--surface); }
+
+/* ============ 404 page ============ */
+.lost { min-height: 100svh; display: grid; align-content: center; justify-items: center; padding: 3rem 1.5rem; text-align: center; }
+.lost-bug { width: min(11rem, 40vw); margin-bottom: 2rem; --tone: var(--bug-a); --lean: -14deg; }
+.lost h1 { margin: 0 0 1rem; font-weight: 770; font-variation-settings: "wdth" 76, "opsz" 96; font-size: clamp(2.6rem, 9vw, 5.5rem); line-height: 1; letter-spacing: -.02em; }
+.lost p { margin: 0 0 2rem; font-size: 1.2rem; color: var(--muted); }
 
 /* ============ Terminal ============ */
 .terminal-box { width: min(42rem, 100%); height: min(60vh, 27rem); display: flex; flex-direction: column; font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; font-size: .95rem; line-height: 1.55; }
