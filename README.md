@@ -11,6 +11,7 @@ My personal portfolio: one page that tells who I am, what I have built and how I
 - Light theme, and a dark space theme with stars. It follows the system until you choose one.
 - Four project illustrations that play forward and backward with the scroll.
 - "How I work" stays on screen while its steps light up, on windows where it fits.
+- A before and after slider that compares the first version of this site with the current one.
 - Command menu with Ctrl or Cmd + K, to jump to a chapter or run an action.
 - Contact form that also works without JavaScript.
 - For fun: a bug hunt, a small terminal (press the backtick key) and a 404 page with a bug on it.

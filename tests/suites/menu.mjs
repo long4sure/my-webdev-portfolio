@@ -114,7 +114,7 @@ export async function run({ tab, check }) {
     const items = await checkKeysAndMouse(tab, check, String(width));
     const chapters = [
       labels.menuStart, site.chapters.about, site.chapters.value, ...site.projects.map(({ name }) => name),
-      site.chapters.process, site.chapters.toolbox, site.chapters.contact,
+      site.chapters.process, site.chapters.build, site.chapters.toolbox, site.chapters.contact,
     ];
     check(`${width}: every chapter is listed first, in order`, items.slice(0, chapters.length), chapters);
     await checkJumps(tab, check, String(width), chapters);

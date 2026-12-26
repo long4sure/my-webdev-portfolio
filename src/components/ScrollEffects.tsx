@@ -5,6 +5,7 @@ import { setupPointerEffects } from "@/lib/pointerEffects";
 import { setupBackground } from "@/lib/scroll/background";
 import { setupBranchLine } from "@/lib/scroll/branchLine";
 import { setupChapterStatus } from "@/lib/scroll/chapterStatus";
+import { setupCompare } from "@/lib/scroll/compare";
 import { startScrollEngine } from "@/lib/scroll/engine";
 import { setupFooterName } from "@/lib/scroll/footerName";
 import { setupHeroStats } from "@/lib/scroll/heroStats";
@@ -32,6 +33,7 @@ export default function ScrollEffects() {
       setupTextReveal(),
       setupPhotos(),
       setupIllustrations(),
+      setupCompare(),
       setupFooterName(),
       startScrollEngine(),
       setupPointerEffects(),

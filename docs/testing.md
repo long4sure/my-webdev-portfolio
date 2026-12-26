@@ -30,6 +30,7 @@ The first runs only the named suites. `--online` also asks the outside links on 
 | `menu` | Opening and closing, searching, a jump to every chapter, copying the email address, focus |
 | `pinned` | "How I work": when it pins, every step down and up, reloading, resizing |
 | `mouse` | The ring, leaning buttons, lifting letters, tilting cards, and no layout reads while the mouse moves |
+| `compare` | "This site": its texts and links, and the comparison slider by mouse, touch and arrow keys, its one small movement, and scrolling past it with a finger |
 | `photos` | The graduation photos: from stack to row, loading without a shift, hovering |
 | `form` | Messages for wrong fields, every kind of answer, sending once, sending without JavaScript |
 | `bughunt` | All five bugs by mouse and by touch, the score, the finish card, the tab title |

@@ -4,7 +4,7 @@ import { site } from "../../src/content/site.ts";
 async function checkDots(tab, check) {
   const ids = await tab.run(() => [...document.querySelectorAll(".commits a")].map((link) => link.hash.slice(1)));
   check("one dot per chapter", ids, [
-    "intro", "about", "value", "payments", "insurance", "conversions", "reporting", "process", "toolbox", "contact",
+    "intro", "about", "value", "payments", "insurance", "conversions", "reporting", "process", "build", "toolbox", "contact",
   ]);
   const height = () => tab.run(() => document.body.offsetHeight);
   const before = await height();

@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ScrollEffects from "@/components/ScrollEffects";
 import About from "@/components/chapters/About";
+import Build from "@/components/chapters/Build";
 import Contact from "@/components/chapters/Contact";
 import Hero from "@/components/chapters/Hero";
 import Process from "@/components/chapters/Process";
@@ -50,6 +51,7 @@ export default function Home() {
             <Project key={id} id={id} index={i} />
           ))}
           <Process />
+          <Build />
           <Toolbox />
           <Contact />
         </div>

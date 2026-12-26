@@ -6,6 +6,7 @@ This project uses [semantic versioning](https://semver.org/).
 
 ### Added
 
+- "This site" chapter: how the site was built, with a slider that compares the first version with this one.
 - Browser tests for the built site, run with `npm test`.
 - Guides in `docs/`: architecture, content, deployment, decisions and testing.
 - Project rules in `AGENTS.md`.

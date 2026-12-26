@@ -96,6 +96,32 @@ Every photo exists in several widths, so phones do not download the big one. All
 
 The badges around the portrait are `hero.photo.badges`. The CSS has places for four.
 
+## This site
+
+The chapter's text is in `build`: `steps` is the timeline, `results` the three numbers and `links` the two buttons.
+
+**The numbers do not update by themselves.** Before a release, run Lighthouse in Chrome's developer tools, for mobile and for desktop. If a score changed, write the real one in `results`. The "0 animation libraries" is only true while `package.json` has none.
+
+The slider shows the first screen of the old and the new site. There is one pair for wide screens and one for phones, and both pictures of a pair must have the same size:
+
+| Picture | File name | Shape | Widths |
+|---|---|---|---|
+| Wide screens | `site-before-desktop-<width>.webp`, `site-after-desktop-<width>.webp` | 16:10 | 720, 1080, 1600 |
+| Phones | `site-before-phone-<width>.webp`, `site-after-phone-<width>.webp` | 390:720 | 360, 540, 780 |
+
+The "before" pictures stay as they are. To renew the "after" pictures when the top of the page changes:
+
+1. Take a screenshot of the first screen in dark mode, after the opening sequence: 1280 by 800 px for wide screens and 390 by 720 px for phones, at twice the size. No email address, phone number or street address may be visible.
+2. Put both in `reference/`, make the sizes and save them over the old files:
+
+   ```
+   node -e "const sharp = require('sharp'); const [, file, name, ...widths] = process.argv; for (const w of widths) sharp(file).resize(+w).webp({ quality: 80 }).toFile('public/images/' + name + '-' + w + '.webp')" reference/desktop.png site-after-desktop 720 1080 1600
+   ```
+
+   For phones, use `reference/phone.png site-after-phone 360 540 780`.
+3. If the pictures show something else than before, update `alt` in `build.compare`.
+4. Run `npm run build` and `npm test -- files compare`.
+
 ## Link preview image
 
 This is the picture people see when they share the link: `public/images/link-preview.jpg`.

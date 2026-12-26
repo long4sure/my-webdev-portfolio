@@ -14,7 +14,7 @@ The site is one static page. Next.js renders it to HTML at build time, and small
 
 All text comes from [`src/content/site.ts`](../src/content/site.ts). All styles are in [`src/app/globals.css`](../src/app/globals.css).
 
-Most components are rendered at build time only. The ones that react to the visitor start with `"use client"`: the menu, the theme button, the form, the bugs, the terminal and a few small texts, such as the local time.
+Most components are rendered at build time only. The ones that react to the visitor start with `"use client"`: the menu, the theme button, the form, the comparison slider, the bugs, the terminal and a few small texts, such as the local time.
 
 ## The scroll engine
 

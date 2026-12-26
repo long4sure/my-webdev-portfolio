@@ -17,6 +17,7 @@ export const ALL_CHAPTERS: Chapter[] = [
   named("value"),
   ...PROJECT_IDS.map((id, i) => ({ id, name: site.projects[i].name })),
   named("process"),
+  named("build"),
   named("toolbox"),
   named("contact"),
 ];

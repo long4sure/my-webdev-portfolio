@@ -11,6 +11,7 @@ const GLOW_COLOURS: Record<string, [string, string]> = {
   conversions: ["#E8A317", "#F25C54"],
   reporting: ["#3A47C9", "#7C8AA5"],
   process: ["#5B3FD1", "#3A47C9"],
+  build: ["#E8A317", "#5B3FD1"],
   toolbox: ["#1FA39A", "#3A47C9"],
   contact: ["#E8A317", "#3A47C9"],
 };

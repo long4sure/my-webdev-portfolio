@@ -34,6 +34,12 @@ async function checkReload(tab, check, name) {
     after.pinned === before.pinned && after.chapter === before.chapter && after.lineIsRight);
 }
 
+/** Puts the Toolbox heading near the top of the screen. */
+async function scrollToToolbox(tab) {
+  const { scrollY, toolboxTop } = await storyState(tab);
+  await tab.scrollTo(scrollY + toolboxTop - 200);
+}
+
 export async function run({ tab, check }) {
   for (const [width, height, theme] of [[1280, 800, "dark"], [1366, 650, "light"]]) {
     const name = `${width}x${height}`;
@@ -44,7 +50,7 @@ export async function run({ tab, check }) {
     await checkSteps(tab, check, name);
     await tab.scrollTo(start.sectionTop + start.travel / 2);
     await checkReload(tab, check, `${name}, half way`);
-    await tab.scrollTo(start.sectionTop + start.travel + 900);
+    await scrollToToolbox(tab);
     await checkReload(tab, check, `${name}, in the Toolbox`);
   }
 
@@ -82,9 +88,10 @@ export async function run({ tab, check }) {
   check("held, then a bit narrower: same step", await resize(1100, 820), (s) => s.pinned && s.step === 3 && s.lineIsRight);
 
   await resize(1280, 800);
-  await tab.scrollTo(sectionTop + travel + 850);
+  await scrollToToolbox(tab);
   const inToolbox = await storyState(tab);
   const samePlace = (s) => s.chapter === site.chapters.toolbox && Math.abs(s.toolboxTop - inToolbox.toolboxTop) < 120;
+  check("scrolled to the Toolbox", inToolbox.chapter, site.chapters.toolbox);
   check("in the Toolbox, then short: same place", await resize(1280, 600), (s) => !s.pinned && samePlace(s));
   check("in the Toolbox, tall again: same place", await resize(1280, 800), (s) => s.pinned && samePlace(s));
 

@@ -20,6 +20,8 @@ The main choices and why they were made, oldest first.
 - **Playful extras stay optional.** The bug hunt and the terminal never cover text or stand between a visitor and the content. The bugs are hidden from screen readers, and the terminal's code loads only when it is opened.
 - **Deployment through GitHub Actions.** Only a build that passes lint goes live, and the built files stay out of the repository.
 - **Tests without a new dependency.** They steer Chrome directly from Node. That is a bit more code, but nothing extra to install or update.
+- **The comparison slider is a range input.** The browser then handles dragging, the arrow keys and screen readers. Without JavaScript the two pictures stand one after the other.
+- **Lighthouse scores are typed in, not measured.** The "This site" chapter shows them as plain text, so they have to be checked before each release.
 
 ## Open items
 
