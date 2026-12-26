@@ -16,10 +16,12 @@ This project uses [semantic versioning](https://semver.org/).
 - Light and dark theme button. The choice is saved; without one, the site follows the system setting.
 - Command menu (Ctrl or Cmd + K, or the header button) to jump to a chapter, copy the email address, open LinkedIn or GitHub, or switch the theme.
 - Opening sequence, shown once per browser session.
-- JCM logo in the header, a framed portrait with floating badges, and three stats that count up in the hero.
+- New logo in the header, a framed portrait with floating badges, and three stats that count up in the hero.
 - Space theme for dark mode: deep navy, lime accent, stars with depth, a few that twinkle, and an occasional shooting star.
 
-- Tech logos on the Toolbox chips, with a soft highlight on hover.
+- Browser and phone icons made from the new logo.
+- Two graduation photos in the About chapter, a small stack of prints that fans out into a row with the scroll.
+- Tech logos on most Toolbox chips, with a soft highlight on hover.
 - "How I work" stays on screen on wide windows while its steps light up one by one and the branch graph fills in. It also fits short laptop screens, and the waiting steps stay readable.
 - Mouse effects: a ring that follows the cursor, buttons that lean towards it, tilting illustration cards and portrait, and headline letters that lift. They are off on touch screens and with reduced motion.
 - Contact form that sends to Formspree, checks the fields first, keeps what was typed if sending fails, and still works without JavaScript.
@@ -27,6 +29,7 @@ This project uses [semantic versioning](https://semver.org/).
 ### Changed
 
 - The home page shows the new design.
+- The page title is now "Jerome Misa | Frontend and Fullstack Developer".
 - Darker grey text in light mode, so it is easier to read over the coloured background.
 
 ### Removed

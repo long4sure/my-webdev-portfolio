@@ -18,11 +18,18 @@ export interface TimelineItem {
   where: string;
 }
 
+export interface Photo {
+  /** File name in public/images, without the width. */
+  file: string;
+  alt: string;
+}
+
 export interface About {
   title: string;
   /** Start date at Phoenix Evolution, as YYYY-MM-DD. */
   since: string;
   statement: string;
+  photos: Photo[];
   timeline: TimelineItem[];
 }
 
@@ -192,7 +199,7 @@ export interface SiteContent {
 
 export const site: SiteContent = {
   meta: {
-    title: "Jerome, frontend and fullstack developer",
+    title: "Jerome Misa | Frontend and Fullstack Developer",
     description: "Jerome builds dashboards, websites and integrations from an empty repo to production.",
   },
 
@@ -251,6 +258,10 @@ export const site: SiteContent = {
     title: "About me",
     since: "2026-06-15",
     statement: "I graduated in June 2026 and joined Phoenix Evolution the same month. Since then I’ve worked across four production systems: a payments dashboard, an insurance platform, an ad-conversion API and client reporting. I write things down, I ship in small steps, and when something is wrong I stop and fix it.",
+    photos: [
+      { file: "graduation-stage", alt: "Jerome on stage in a graduation cap and gown, holding a red San Sebastian College diploma folder" },
+      { file: "graduation-seated", alt: "Jerome seated at the graduation ceremony in a black gown and red stole, looking to the side" },
+    ],
     timeline: [
       { when: "June 2026", what: "Graduated, BS Information Technology", where: "San Sebastian College – Recoletos, Canlubang" },
       { when: "June 2026", what: "Joined Phoenix Evolution", where: "Frontend and fullstack developer" },

@@ -13,7 +13,7 @@ interface Logo {
 }
 
 /**
- * HTML, CSS, Python, VS Code and GitHub come from the old site; the rest
+ * Python, VS Code and GitHub come from the old site; the rest
  * are official paths from Simple Icons 16.41.0 (simpleicons.org). The logos are
  * trademarks of their owners.
  */
@@ -39,16 +39,6 @@ const LOGOS: Record<string, Logo> = {
   "Tailwind CSS": {
     dark: "#06B6D4",
     d: "M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z",
-  },
-  HTML: {
-    light: "#E44D26",
-    dark: "#E44D26",
-    d: "M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z",
-  },
-  CSS: {
-    light: "#1572B6",
-    dark: "#1572B6",
-    d: "M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z",
   },
   Bootstrap: {
     light: "#7952B3",
@@ -107,7 +97,7 @@ const LOGOS: Record<string, Logo> = {
   },
 };
 
-/** For tools without a logo here. The AWS tools, Git and PHP show only their names. */
+/** For tools without a logo here. The AWS tools, HTML, CSS, Git and PHP show only their names. */
 const MONOGRAMS: Record<string, string> = {
   "REST APIs": "REST",
   WSL2: "WSL",

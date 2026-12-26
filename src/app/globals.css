@@ -10,8 +10,6 @@
   --tag: #7A5300;
   --tag-bg: #F3E3BC;
   --il-alt: var(--tag);
-  --logo-bg: #1B2130;
-  --logo-ink: #E8FF47;
   --boot-bg: var(--ink);
   --boot-ink: var(--bg);
   --sky: none;
@@ -44,8 +42,6 @@
     --tag: #FFCC47;
     --tag-bg: #2E2610;
     --il-alt: #FF6B9D;
-    --logo-bg: #E8FF47;
-    --logo-ink: #02020E;
     --boot-bg: #0A0A26;
     --boot-ink: #EEEEFF;
     --sky: radial-gradient(circle at 40% 30%, #050520, #030314 50%, #02020C);
@@ -66,8 +62,6 @@
   --tag: #FFCC47;
   --tag-bg: #2E2610;
   --il-alt: #FF6B9D;
-  --logo-bg: #E8FF47;
-  --logo-ink: #02020E;
   --boot-bg: #0A0A26;
   --boot-ink: #EEEEFF;
   --sky: radial-gradient(circle at 40% 30%, #050520, #030314 50%, #02020C);
@@ -163,9 +157,8 @@ body::before {
   gap: 1.25rem;
   font-family: var(--display);
 }
-.brand { flex: none; border-radius: 6px; }
-.logo { display: block; width: 44px; height: 34px; color: var(--logo-ink); }
-.logo-box { fill: var(--logo-bg); }
+.brand { flex: none; border-radius: 9px; }
+.logo { display: block; width: 36px; height: 36px; }
 .now { margin-left: auto; color: var(--muted); font-size: .92rem; white-space: nowrap; }
 .now:not(:empty)::before {
   content: "";
@@ -511,6 +504,25 @@ html.no-boot .boot { display: none; }
 @keyframes palIn { from { opacity: 0; transform: translateY(-8px) scale(.98); } }
 .toast { position: fixed; left: 50%; bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); z-index: 85; transform: translate(-50%, 1rem); opacity: 0; background: var(--ink); color: var(--bg); font-family: var(--display); font-size: .95rem; padding: .6rem 1rem; border-radius: 8px; transition: opacity .25s, transform .25s; pointer-events: none; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ============ About photos ============ */
+/* Laid out as the finished row. The scroll engine moves each print, and hovering lifts the frame inside it */
+.prints { list-style: none; display: flex; gap: clamp(1.9rem, 5vw, 3.75rem); margin: 3.25rem 0 0; padding: 0 var(--frame) var(--frame) 0; --frame: 16px; }
+.print { position: relative; flex: 0 1 248px; transform: rotate(var(--rest)); --rest: -1.5deg; }
+.print:nth-child(even) { --rest: 1.5deg; }
+.print-frame { position: relative; }
+.print-frame::before { content: ""; position: absolute; inset: var(--frame) calc(-1 * var(--frame)) calc(-1 * var(--frame)) var(--frame); border: 1.5px solid color-mix(in srgb, var(--branch) 55%, transparent); border-radius: 14px; }
+.print picture { position: relative; display: block; }
+.print img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.print picture::after { content: ""; position: absolute; inset: 0; border-radius: 14px; background: var(--photo-shade); }
+@media (max-width: 700px) { .prints { --frame: 10px; margin-top: 2.5rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .print { will-change: transform; }
+  .print-frame { transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .print:hover .print-frame { transform: translateY(-8px); }
+}
 
 /* ============ About timeline ============ */
 .timeline { list-style: none; display: grid; grid-template-columns: repeat(var(--timeline-cols, 3), minmax(0, 1fr)); margin: 3.5rem 0 0; padding: 0; max-width: 60rem; }

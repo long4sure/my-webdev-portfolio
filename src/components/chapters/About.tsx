@@ -1,4 +1,5 @@
 import { Fragment, type CSSProperties } from "react";
+import AboutPhotos from "@/components/AboutPhotos";
 import MonthsText from "@/components/MonthsText";
 import { site } from "@/content/site";
 import { monthsSince } from "@/lib/months";
@@ -19,6 +20,7 @@ export default function About() {
           </Fragment>
         ))}
       </p>
+      <AboutPhotos />
       <ol className="timeline" style={columns}>
         {about.timeline.map((item) => (
           <li key={item.what}>

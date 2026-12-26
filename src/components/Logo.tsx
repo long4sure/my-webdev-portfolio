@@ -1,20 +1,13 @@
-/** JCM logo from the first version of the site. The letters are traced from Space Mono Bold. */
+/** Site logo. The same drawing is the browser icon, in src/app/icon.svg. */
 export default function Logo() {
   return (
-    <svg className="logo" viewBox="0 0 44 34" aria-hidden="true">
-      <rect className="logo-box" width="44" height="34" rx="4" />
-      <g fill="currentColor">
-        <g opacity=".22">
-          <circle cx="8" cy="4" r="1" />
-          <circle cx="11.5" cy="4" r="1" />
-          <circle cx="15" cy="4" r="1" />
-          <rect x="5" y="28" width="34" height="1.5" rx=".75" />
-        </g>
-        <path d="M9.14 24.2Q7.67 24.2 6.76 23.39Q5.85 22.59 5.85 21.06L5.85 20.14L7.7 20.14L7.7 21.06Q7.7 21.7 8.07 22.08Q8.44 22.46 9.09 22.46Q9.7 22.46 10.05 22.1Q10.39 21.73 10.39 21.06L10.39 15.94L9.38 15.94L9.38 14.2L13.08 14.2L13.08 15.94L12.24 15.94L12.24 21.06Q12.24 22.57 11.4 23.38Q10.57 24.2 9.14 24.2Z" />
-        <path d="M17.58 24.2Q15.9 24.2 14.92 23.17Q13.94 22.14 13.94 20.19L13.94 18.01Q13.94 16.12 14.92 15.06Q15.9 14 17.58 14Q19.33 14 20.25 14.98Q21.16 15.96 21.16 17.64L21.16 17.9L19.32 17.9L19.32 17.64Q19.32 17.18 19.16 16.73Q19.01 16.27 18.63 15.98Q18.25 15.68 17.58 15.68Q16.96 15.68 16.56 15.98Q16.17 16.29 15.98 16.78Q15.79 17.28 15.79 17.87L15.79 20.33Q15.79 21.28 16.19 21.9Q16.6 22.52 17.58 22.52Q18.29 22.52 18.67 22.24Q19.05 21.96 19.18 21.51Q19.32 21.06 19.32 20.56L19.32 20.3L21.16 20.3L21.16 20.56Q21.16 22.29 20.25 23.24Q19.33 24.2 17.58 24.2Z" />
-        <path d="M21.84 24L21.84 14.2L25.09 14.2L25.65 21.56L25.65 22.99L25.99 22.99L25.99 21.56L26.55 14.2L29.8 14.2L29.8 24L28.12 24L28.12 17.45L28.28 15.21L27.95 15.21L27.22 24L24.45 24L23.69 15.21L23.36 15.21L23.52 17.45L23.52 24Z" />
-      </g>
-      <polyline points="36,4 40,4 40,8" fill="none" stroke="currentColor" strokeOpacity=".3" strokeLinecap="round" strokeLinejoin="round" />
+    <svg className="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M0 17H64V49A15 15 0 0 1 49 64H15A15 15 0 0 1 0 49Z" fill="#E8FF47" />
+      <path d="M0 18V15A15 15 0 0 1 15 0H49A15 15 0 0 1 64 15V18Z" fill="#3A47C9" />
+      <circle cx="14" cy="9.5" r="3" fill="#E8FF47" />
+      <circle cx="24" cy="9.5" r="3" fill="#fff" />
+      <path d="M31 27V44A7.5 7.5 0 0 1 16 44" fill="none" stroke="#0A0A26" strokeWidth="7.5" strokeLinecap="round" />
+      <path d="M41 51.5H51" fill="none" stroke="#0A0A26" strokeWidth="7" strokeLinecap="round" />
     </svg>
   );
 }

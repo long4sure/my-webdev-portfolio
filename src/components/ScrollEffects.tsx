@@ -9,6 +9,7 @@ import { startScrollEngine } from "@/lib/scroll/engine";
 import { setupHeroStats } from "@/lib/scroll/heroStats";
 import { setupIllustrations } from "@/lib/scroll/illustrations";
 import { setupMarquee } from "@/lib/scroll/marquee";
+import { setupPhotos } from "@/lib/scroll/photos";
 import { setupPinnedProcess } from "@/lib/scroll/pinnedProcess";
 import { setupStarfield } from "@/lib/scroll/starfield";
 import { setupTextReveal } from "@/lib/scroll/textReveal";
@@ -26,6 +27,7 @@ export default function ScrollEffects() {
       setupStarfield(),
       setupHeroStats(),
       setupTextReveal(),
+      setupPhotos(),
       setupIllustrations(),
       startScrollEngine(),
       setupPointerEffects(),
