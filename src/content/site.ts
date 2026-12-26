@@ -143,12 +143,6 @@ export interface ChapterNames {
   contact: string;
 }
 
-export interface LogoCredit {
-  text: string;
-  license: string;
-  href: string;
-}
-
 /** Short interface labels that are not part of the story. */
 export interface Labels {
   skip: string;
@@ -181,8 +175,6 @@ export interface Labels {
   projectFor: string;
   projectStack: string;
   footer: string;
-  /** Credits for logos whose licence asks for one, shown in the footer. */
-  logoCredits: LogoCredit[];
 }
 
 export interface SiteContent {
@@ -238,10 +230,6 @@ export const site: SiteContent = {
     projectFor: "For",
     projectStack: "What it’s built with",
     footer: "© 2026 Jerome Misa. Built with Claude and Claude Code.",
-    logoCredits: [
-      { text: "Git logo by Jason Long,", license: "CC BY 3.0", href: "https://creativecommons.org/licenses/by/3.0/" },
-      { text: "PHP logo adapted from Colin Viebrock,", license: "CC BY-SA 4.0", href: "https://creativecommons.org/licenses/by-sa/4.0/" },
-    ],
   },
 
   hero: {
