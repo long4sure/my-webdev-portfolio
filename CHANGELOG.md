@@ -20,6 +20,8 @@ This project uses [semantic versioning](https://semver.org/).
 - Space theme for dark mode: deep navy, lime accent, stars with depth, a few that twinkle, and an occasional shooting star.
 
 - Browser and phone icons made from the new logo.
+- Floating top bar with the name beside the logo, which turns smaller and more solid with the scroll. On wide screens, its progress line has a dot for each chapter that shows the name and jumps there.
+- Footer with links to the chapters and contact details, the local time in Calamba City, a back to top button, and a large name that fills with colour at the end of the page.
 - Two graduation photos in the About chapter, a small stack of prints that fans out into a row with the scroll.
 - Tech logos on most Toolbox chips, with a soft highlight on hover.
 - "How I work" stays on screen on wide windows while its steps light up one by one and the branch graph fills in. It also fits short laptop screens, and the waiting steps stay readable.
@@ -29,6 +31,7 @@ This project uses [semantic versioning](https://semver.org/).
 ### Changed
 
 - The home page shows the new design.
+- The year in the footer is set when the site is built.
 - The page title is now "Jerome Misa | Frontend and Fullstack Developer".
 - Darker grey text in light mode, so it is easier to read over the coloured background.
 

@@ -155,7 +155,7 @@ export interface Labels {
   skip: string;
   /** Name of the logo link, for screen readers. */
   logoAria: string;
-  /** Shown in the opening sequence. */
+  /** Shown in the opening sequence, beside the logo and across the footer. */
   fullName: string;
   menu: string;
   menuAria: string;
@@ -181,6 +181,15 @@ export interface Labels {
   /** Goes before the client name or context, as in "For an insurance company". */
   projectFor: string;
   projectStack: string;
+  /** Name of the chapter dots on the progress line, for screen readers. */
+  chapterDotsAria: string;
+  footerChapters: string;
+  footerLinks: string;
+  footerPlace: string;
+  /** Goes after the current time in `footerPlace`, as in "3:07 PM local time". */
+  footerTime: string;
+  backToTop: string;
+  /** {year} is the year of the build. */
   footer: string;
 }
 
@@ -236,7 +245,13 @@ export const site: SiteContent = {
     emailCopied: "Email address copied",
     projectFor: "For",
     projectStack: "What it’s built with",
-    footer: "© 2026 Jerome Misa. Built with Claude and Claude Code.",
+    chapterDotsAria: "Chapters",
+    footerChapters: "Chapters",
+    footerLinks: "Get in touch",
+    footerPlace: "Calamba City, Philippines",
+    footerTime: "local time",
+    backToTop: "Back to top",
+    footer: "© {year} Jerome Misa. Built with Claude and Claude Code.",
   },
 
   hero: {

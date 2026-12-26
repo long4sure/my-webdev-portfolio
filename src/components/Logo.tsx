@@ -7,7 +7,7 @@ export default function Logo() {
       <circle cx="14" cy="9.5" r="3" fill="#E8FF47" />
       <circle cx="24" cy="9.5" r="3" fill="#fff" />
       <path d="M31 27V44A7.5 7.5 0 0 1 16 44" fill="none" stroke="#0A0A26" strokeWidth="7.5" strokeLinecap="round" />
-      <path d="M41 51.5H51" fill="none" stroke="#0A0A26" strokeWidth="7" strokeLinecap="round" />
+      <path className="logo-cursor" d="M41 51.5H51" fill="none" stroke="#0A0A26" strokeWidth="7" strokeLinecap="round" />
     </svg>
   );
 }

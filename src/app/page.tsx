@@ -11,6 +11,7 @@ import Process from "@/components/chapters/Process";
 import Project from "@/components/chapters/Project";
 import Toolbox from "@/components/chapters/Toolbox";
 import Value from "@/components/chapters/Value";
+import { PROJECT_IDS } from "@/lib/chapters";
 
 export default function Home() {
   return (
@@ -30,11 +31,9 @@ export default function Home() {
           <Hero />
           <About />
           <Value />
-          {/* index points into site.projects */}
-          <Project id="payments" index={0} />
-          <Project id="insurance" index={1} />
-          <Project id="conversions" index={2} />
-          <Project id="reporting" index={3} />
+          {PROJECT_IDS.map((id, i) => (
+            <Project key={id} id={id} index={i} />
+          ))}
           <Process />
           <Toolbox />
           <Contact />
