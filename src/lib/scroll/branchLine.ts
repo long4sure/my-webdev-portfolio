@@ -1,5 +1,5 @@
 import { onMeasure, onUpdate, type ScrollFrame, type Unsubscribe } from "./engine";
-import { clamp01, cssNumber, documentTop } from "./utils";
+import { clamp01, cssNumber, documentTop, pinnedScreen } from "./utils";
 
 interface Branch {
   path: SVGPathElement;
@@ -38,6 +38,7 @@ export function setupBranchLine(): Unsubscribe {
   const trunk = inner?.querySelector<HTMLElement>(".trunk");
   const trunkFill = inner?.querySelector<HTMLElement>(".trunk-fill");
   const tip = inner?.querySelector<HTMLElement>(".rail-tip");
+  const pinRail = inner?.querySelector<SVGSVGElement>(".pin-rail");
   if (!inner || !rail || !trunk || !trunkFill || !tip) return () => {};
 
   let innerTop = 0;
@@ -48,6 +49,8 @@ export function setupBranchLine(): Unsubscribe {
 
   function clear() {
     rail!.replaceChildren();
+    pinRail?.replaceChildren();
+    pinRail?.removeAttribute("style");
     for (const attribute of ["width", "height", "viewBox"]) rail!.removeAttribute(attribute);
     for (const element of [trunk!, trunkFill!, tip!]) element.removeAttribute("style");
     branches = [];
@@ -73,6 +76,7 @@ export function setupBranchLine(): Unsubscribe {
 
     let markup = "";
     const points: { x: number; y: number; r: number; className: string }[] = [];
+    const pinnedNodes: CommitNode[] = [];
     const commits: number[] = [];
 
     inner!.querySelectorAll<HTMLElement>(".chapter").forEach((chapter) => {
@@ -80,6 +84,16 @@ export function setupBranchLine(): Unsubscribe {
       if (!commit) return;
       const y = lineCentre(commit);
       commits.push(y);
+      const screen = pinnedScreen(commit);
+      if (screen && pinRail) {
+        // This node goes inside the pinned screen, so it stays level with the heading.
+        const left = mainX - (screen.getBoundingClientRect().left - inner!.getBoundingClientRect().left);
+        pinRail.style.left = `${left}px`;
+        pinRail.style.top = `${y - (documentTop(chapter) - innerTop)}px`;
+        pinRail.innerHTML = `<circle class="node" r="6.5"/>`;
+        pinnedNodes.push({ circle: pinRail.querySelector("circle")!, y, on: false });
+        return;
+      }
       if (!chapter.classList.contains("project")) {
         points.push({ x: mainX, y, r: 6.5, className: "node" });
         return;
@@ -126,6 +140,7 @@ export function setupBranchLine(): Unsubscribe {
       y: points[i].y,
       on: false,
     }));
+    nodes.push(...pinnedNodes);
   }
 
   function update({ scrollY, viewportHeight, reducedMotion }: ScrollFrame) {

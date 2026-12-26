@@ -15,8 +15,8 @@ interface Logo {
 /**
  * HTML, CSS, Python, VS Code, Git and GitHub come from the old site; the rest
  * are official paths from Simple Icons 16.41.0 (simpleicons.org). The logos are
- * trademarks of their owners. Git's is CC BY 3.0 (Jason Long), PHP's CC BY-SA 4.0
- * (Colin Viebrock).
+ * trademarks of their owners. Git's (CC BY 3.0, Jason Long) and PHP's (CC BY-SA 4.0,
+ * Colin Viebrock) need a credit, which is in the footer.
  */
 const LOGOS: Record<string, Logo> = {
   "Next.js": {
@@ -118,12 +118,9 @@ const LOGOS: Record<string, Logo> = {
   },
 };
 
-/** For tools without an official logo in either source. */
+/** For tools without an official logo in either source. The AWS tools have none: their names say it. */
 const MONOGRAMS: Record<string, string> = {
   "REST APIs": "REST",
-  "AWS Amplify": "AWS",
-  "AWS EC2": "AWS",
-  "AWS RDS": "AWS",
   WSL2: "WSL",
 };
 
