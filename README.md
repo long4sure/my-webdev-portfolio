@@ -1,24 +1,33 @@
-# Jerome Misa — Developer Portfolio
+# Jerome Misa: portfolio
 
-Personal web portfolio for Jerome Misa, BS Information Technology student at San Sebastian College–Recoletos Canlubang.
+My personal portfolio, built with Next.js and TypeScript. It is exported as a static site for GitHub Pages and served at [jeromemisa.jcmd.online](https://jeromemisa.jcmd.online).
 
-## 📁 File Structure
+## Run it
 
 ```
-jerome-portfolio/
-├── index.html      ← Main HTML structure & content
-├── style.css       ← All styles, layout, animations
-├── script.js       ← Scroll reveal, form logic, nav highlight
-├── jeromemisa.jpg  ← Profile photo
-└── README.md
+npm install
+npm run dev
 ```
-## ✨ Features
 
-- SVG monogram logo (JM) in the navbar
-- Dark editorial design with scroll-reveal animations
-- Fully responsive (mobile + desktop)
-- Skills section with tech logos and short descriptions
-- Contact form that opens your mail client pre-filled
-- Facebook social link
-- Footer year: 2026
-- Separate HTML / CSS / JS files for clean organisation
+Then open http://localhost:3000.
+
+## Build it
+
+```
+npm run lint
+npm run build
+```
+
+The static site is written to `out/`.
+
+## Deploy it
+
+Every push to `main` runs `.github/workflows/deploy.yml`. It installs the packages, runs lint and the build, and publishes `out/` to GitHub Pages. If a step fails, the live site stays as it was. To deploy without a push, open the Actions tab, choose "Deploy to GitHub Pages" and press "Run workflow".
+
+This needs two settings under Settings > Pages in the repository: "Source" set to "GitHub Actions", and the custom domain.
+
+The copyright year is set when the site is built, so run the workflow by hand each January to update it.
+
+## Edit the content
+
+All text and links live in `src/content/site.ts`.
