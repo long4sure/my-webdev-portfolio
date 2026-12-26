@@ -16,7 +16,7 @@ import Toolbox from "@/components/chapters/Toolbox";
 import Value from "@/components/chapters/Value";
 import { site } from "@/content/site";
 import { PROJECT_IDS } from "@/lib/chapters";
-import { profilePageJson } from "@/lib/structuredData";
+import { structuredDataJson } from "@/lib/structuredData";
 
 const { title, description, preview } = site.meta;
 const image = { url: preview.src, width: 1200, height: 630, alt: preview.alt, type: "image/jpeg" };
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: profilePageJson() }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredDataJson() }} />
       <Boot />
       <Background />
       <Header />

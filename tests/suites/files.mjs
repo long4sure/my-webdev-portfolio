@@ -74,9 +74,23 @@ function checkHomeTags(check, home) {
 function checkStructuredData(check, home) {
   const blocks = [...home.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)];
   check("one block of structured data", blocks.length, 1);
-  const page = JSON.parse(blocks[0][1]);
+  const graph = JSON.parse(blocks[0][1])["@graph"];
   const { person } = site;
-  check("structured data type", [page["@type"], page.mainEntity["@type"]], ["ProfilePage", "Person"]);
+  const [website, page] = ["WebSite", "ProfilePage"].map((type) => graph.find((item) => item["@type"] === type));
+  check("structured data types", [graph.length, page?.mainEntity["@type"]], [2, "Person"]);
+  check("name and address of the website", [website.name, website.url], [person.name, `${site.meta.url}/`]);
+  check("website, page and person belong together",
+    [website.about["@id"], website.publisher["@id"], page.isPartOf["@id"]],
+    [page.mainEntity["@id"], page.mainEntity["@id"], website["@id"]]);
+  check("first name, last name and description",
+    [page.mainEntity.givenName, page.mainEntity.familyName, page.mainEntity.description],
+    [person.givenName, person.familyName, person.description]);
+  check("first and last name make the full name", `${person.givenName} ${person.familyName}`, person.name);
+
+  // Search engines want every fact in here to be on the page too.
+  const visible = decode(home.slice(home.indexOf("<main")).replace(/<script.*?<\/script>/gs, " ").replace(/<[^>]+>/g, "")).toLowerCase();
+  const facts = [person.name, person.employer, person.school, person.city, "Philippines", "June 2026", "BS Information Technology", "frontend and fullstack developer"];
+  check("every fact is also on the page", facts.filter((fact) => !visible.includes(fact.toLowerCase())), []);
   const { name, url, jobTitle, worksFor, alumniOf, address, sameAs } = page.mainEntity;
   check(
     "facts about the person",

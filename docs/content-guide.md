@@ -20,12 +20,14 @@ Some facts are in more than one place:
 
 | Fact | Change it in |
 |---|---|
-| Job title | `meta.title`, `meta.description`, `person.jobTitle`, `hero.intro`, `about.timeline`, and `meta.preview.alt` with its image |
-| Employer | `person.employer`, `hero.intro`, `about.statement`, `about.timeline`, and `about.since` for the start date |
+| Job title | `meta.title`, `meta.description`, `person.jobTitle`, `person.description`, `hero.intro`, `about.statement`, `about.timeline`, and `meta.preview.alt` with its image |
+| Employer | `person.employer`, `person.description`, `hero.intro`, `about.statement`, `about.timeline`, and `about.since` for the start date |
 | Email address | `contact.details` (the text and the link) and `contact.links` |
 | Phone number | `contact.details` (the text and the link) |
-| City | `person.city`, `meta.description`, `labels.footerPlace`, `about.timeline`, and the time zone in [`LocalTime.tsx`](../src/components/LocalTime.tsx) |
+| City | `person.city`, `person.description`, `meta.description`, `about.statement`, `labels.footerPlace`, `about.timeline`, and the time zone in [`LocalTime.tsx`](../src/components/LocalTime.tsx) |
 | Number of systems | `hero.stats`, `about.statement`, `about.timeline` |
+
+`person` is what search engines read. Everything in it must also be visible on the page.
 
 The labels "LinkedIn" and "GitHub" in `contact.links` are also used to find those links. If you rename one, change it in `person.profiles` and in `MENU_LINKS` in [`CommandPalette.tsx`](../src/components/CommandPalette.tsx) too. Otherwise it disappears from the menu and from the search data.
 
@@ -71,6 +73,18 @@ Add the name to a group in `toolbox.groups`. It also shows up in the moving text
 
 A logo is optional. Add it to `LOGOS` in [`ToolLogo.tsx`](../src/components/ToolLogo.tsx) under exactly the same name, or add short letters to `MONOGRAMS`. Without either, only the name shows. Use only logos that do not need a visible credit.
 
+## Fonts
+
+The font files in [`src/fonts/`](../src/fonts) hold only what the site uses: English letters, digits and common signs, weights 400 to 770 for Bricolage Grotesque, and weight 400 at 16 to 20 px for Source Serif 4. Accented letters such as ñ are in a file of their own, which loads only when one is on the page or typed. They exist for Bricolage Grotesque only.
+
+You need this only if `npm test -- fonts` reports a missing character, or if you want another weight, width or serif size:
+
+1. Make an empty folder outside the project and run `npm install subset-font` in it.
+2. Download the original fonts from [Bricolage Grotesque](https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque) and [Source Serif 4](https://github.com/google/fonts/tree/main/ofl/sourceserif4). Save them in that folder as `bricolage.ttf`, `source-serif.ttf` and `source-serif-italic.ttf`.
+3. Change the characters or weights in [`make.mjs`](../src/fonts/make.mjs), and the same ones in [`src/app/fonts.ts`](../src/app/fonts.ts).
+4. In that folder, run `node <path to the project>/src/fonts/make.mjs`.
+5. Run `npm run build` and `npm test -- fonts`, and compare the page with the live site.
+
 ## Photos
 
 Every photo exists in several widths, so phones do not download the big one. All are WebP files in `public/images/`, taller than wide (3:4).
@@ -109,7 +123,7 @@ The slider shows the first screen of the old and the new site. There is one pair
 | Wide screens | `site-before-desktop-<width>.webp`, `site-after-desktop-<width>.webp` | 16:10 | 720, 1080, 1600 |
 | Phones | `site-before-phone-<width>.webp`, `site-after-phone-<width>.webp` | 390:720 | 360, 540, 780 |
 
-The "before" pictures stay as they are. To renew the "after" pictures when the top of the page changes:
+The "before" pictures stay as they are. They show the old site without its Facebook button and its "Best Prototype" item. To renew the "after" pictures when the top of the page changes:
 
 1. Take a screenshot of the first screen in dark mode, after the opening sequence: 1280 by 800 px for wide screens and 390 by 720 px for phones, at twice the size. No email address, phone number or street address may be visible.
 2. Put both in `reference/`, make the sizes and save them over the old files:

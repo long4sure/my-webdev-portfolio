@@ -32,6 +32,7 @@ The first runs only the named suites. `--online` also asks the outside links on 
 | `mouse` | The ring, leaning buttons, lifting letters, tilting cards, and no layout reads while the mouse moves |
 | `compare` | "This site": its texts and links, and the comparison slider by mouse, touch and arrow keys, its one small movement, and scrolling past it with a finger |
 | `photos` | The graduation photos: from stack to row, loading without a shift, hovering |
+| `fonts` | Small files, what is preloaded, every character on the site, no jump when they arrive, and the headline as the first large paint |
 | `form` | Messages for wrong fields, every kind of answer, sending once, sending without JavaScript |
 | `bughunt` | All five bugs by mouse and by touch, the score, the finish card, the tab title |
 | `terminal` | Every command, the history, the keyboard and focus, and opening it offline |

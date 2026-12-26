@@ -53,6 +53,7 @@ The static site is written to `out/`. The tests open that build in Chrome, so bu
 | `src/content/` | `site.ts`: every text and link on the site |
 | `src/app/` | The page, the 404 page, the styles, the icons, the sitemap and robots.txt |
 | `src/components/` | The parts of the page. `chapters/` has one file per section, `illustrations/` the project drawings |
+| `src/fonts/` | The font files, their licences, and the script that makes them |
 | `src/lib/` | Theme, menu, bug hunt and mouse effects. `scroll/` has the scroll engine and its effects |
 | `public/` | Files copied to the site as they are: images, `CNAME` and the Google verification file |
 | `tests/` | The browser tests |
@@ -69,4 +70,4 @@ The static site is written to `out/`. The tests open that build in Chrome, so bu
 
 ## Copyright
 
-The code and content are © Jerome Misa, all rights reserved. The repository is public so you can read it, not to be copied or reused. The fonts and the tool logos belong to their owners.
+The code and content are © Jerome Misa, all rights reserved. The repository is public so you can read it, not to be copied or reused. The fonts are under the SIL Open Font License, which is next to them in `src/fonts/`. The tool logos belong to their owners.

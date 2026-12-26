@@ -4,16 +4,27 @@ This project uses [semantic versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-26
+
 ### Added
 
 - "This site" chapter: how the site was built, with a slider that compares the first version with this one.
 - Browser tests for the built site, run with `npm test`.
+- Name of the website, first and last name, and a short description in the data for search engines.
 - Guides in `docs/`: architecture, content, deployment, decisions and testing.
 - Project rules in `AGENTS.md`.
 
 ### Changed
 
 - The README shows the site and links to the guides.
+- Faster first load on phones: the font files are about 70% smaller, and the headline is painted before the opening sequence ends.
+- The page moves far less when its fonts arrive late.
+- The tool logos are in one file of their own, which makes the page itself smaller.
+- The About statement starts with what I do and where I am from.
+
+### Removed
+
+- The `start` command, which does not work with a static export, and some unused code.
 
 ## [2.0.1] - 2026-12-26
 

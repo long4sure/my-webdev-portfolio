@@ -170,6 +170,10 @@ export interface Meta {
 /** Facts about me for search engines, as structured data. */
 export interface Person {
   name: string;
+  givenName: string;
+  familyName: string;
+  /** Only facts that the page shows too. */
+  description: string;
   image: string;
   jobTitle: string;
   employer: string;
@@ -322,6 +326,9 @@ export const site: SiteContent = {
 
   person: {
     name: "Jerome Misa",
+    givenName: "Jerome",
+    familyName: "Misa",
+    description: "Frontend and fullstack developer at Phoenix Evolution, based in Calamba City, Philippines. He graduated in June 2026 with a BS in Information Technology from San Sebastian College – Recoletos, Canlubang.",
     image: "/images/jerome-misa-960.webp",
     jobTitle: "Frontend and Fullstack Developer",
     employer: "Phoenix Evolution",
@@ -400,7 +407,7 @@ export const site: SiteContent = {
   about: {
     title: "About me",
     since: "2026-06-15",
-    statement: "I graduated in June 2026 and joined Phoenix Evolution the same month. Since then I’ve worked across four production systems: a payments dashboard, an insurance platform, an ad-conversion API and client reporting. I write things down, I ship in small steps, and when something is wrong I stop and fix it.",
+    statement: "I’m a frontend and fullstack developer from Calamba City, Philippines. I graduated in June 2026 and joined Phoenix Evolution the same month. Since then I’ve worked across four production systems: a payments dashboard, an insurance platform, an ad-conversion API and client reporting. I write things down, I ship in small steps, and when something is wrong I stop and fix it.",
     photos: [
       { file: "graduation-stage", alt: "Jerome on stage in a graduation cap and gown, holding a red San Sebastian College diploma folder" },
       { file: "graduation-seated", alt: "Jerome seated at the graduation ceremony in a black gown and red stole, looking to the side" },

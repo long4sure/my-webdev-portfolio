@@ -40,9 +40,9 @@ const nudgeDone = (tab) =>
     return card.classList.contains("nudge") && document.querySelector(".compare-frame").getAnimations().length === 0;
   });
 
-async function mouseDrag(tab, from, to) {
-  const start = await place(tab, from);
-  const end = await place(tab, to);
+async function mouseDrag(tab, from, to, down) {
+  const start = await place(tab, from, down);
+  const end = await place(tab, to, down);
   const send = (type, x) => tab.send("Input.dispatchMouseEvent", { type, x, y: start.y, button: "left", buttons: 1, clickCount: 1 });
   await send("mousePressed", start.x);
   for (let i = 1; i <= 8; i++) await send("mouseMoved", start.x + ((end.x - start.x) * i) / 8);
@@ -50,9 +50,9 @@ async function mouseDrag(tab, from, to) {
   await tab.drawn();
 }
 
-/** Moves a finger from the handle, by a distance in pixels. */
-async function swipe(tab, right, down) {
-  const { x, y } = await place(tab, (await state(tab)).line / 100);
+/** Moves a finger by a distance in pixels, from a place on the picture. */
+async function swipe(tab, right, down, across = 0.5, below = 0.5) {
+  const { x, y } = await place(tab, across, below);
   const send = (type, touchPoints) => tab.send("Input.dispatchTouchEvent", { type, touchPoints });
   await send("touchStart", [{ x, y }]);
   for (let i = 1; i <= 10; i++) {
@@ -133,6 +133,10 @@ export async function run({ tab, check }) {
     check(`${width}: drag to the left`, await state(tab), at(20));
     await mouseDrag(tab, 0.2, 0.9);
     check(`${width}: drag to the right`, await state(tab), at(90));
+    await mouseDrag(tab, 0.3, 0.6, 0.1);
+    check(`${width}: drag from the picture, far from the handle`, await state(tab), at(60));
+    await mouseDrag(tab, 0.6, 1.2);
+    check(`${width}: past the edge stops at the edge`, await state(tab), at(100));
   }
 
   // Keyboard
@@ -167,6 +171,22 @@ export async function run({ tab, check }) {
   await swipe(tab, 70, 0);
   check("a finger that moves sideways drags the handle", (await state(tab)).line, (line) => line > 65 && line < 80);
   check("and the page stays", await tab.run(() => scrollY), middle);
+
+  // Safari on iPhone only drags a range input by its handle, so the picture has to do it.
+  check("touches go to the picture, not to the range input", await tab.run(() => {
+    const { left, top } = document.querySelector(".compare-frame").getBoundingClientRect();
+    return [getComputedStyle(document.querySelector(".compare input")).pointerEvents,
+      getComputedStyle(document.querySelector(".compare-frame")).touchAction,
+      document.elementFromPoint(left + 30, top + 60).closest(".compare-frame") !== null];
+  }), ["none", "pan-y", true]);
+  const width = await tab.run(() => document.querySelector(".compare-frame").getBoundingClientRect().width);
+  await swipe(tab, width * 0.3, 0, 0.1, 0.2);
+  check("a finger far from the handle drags it too", (await state(tab)).line, (line) => Math.abs(line - 40) <= 1);
+  const before = await state(tab);
+  const from = await tab.run(() => scrollY);
+  await swipe(tab, 8, -200, 0.8, 0.6);
+  check("a finger far from the handle that moves up scrolls the page", (await tab.run(() => scrollY)) - from, (distance) => distance > 100);
+  check("and leaves the handle alone too", await state(tab), before);
 
   // Reduced motion
   await tab.view(1280, 800, { motion: "reduce" });

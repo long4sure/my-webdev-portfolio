@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type PointerEvent } from "react";
 import { site, type Screenshot } from "@/content/site";
+import { onMeasure } from "@/lib/scroll/engine";
+import { clamp01 } from "@/lib/scroll/utils";
 
 const START = 50;
 
@@ -9,6 +11,9 @@ const START = 50;
 const PHONE = "(max-width: 520px)";
 const DESKTOP_WIDTHS = [720, 1080, 1600];
 const PHONE_WIDTHS = [360, 540, 780];
+
+/** How far a finger moves sideways, in pixels, before it counts as dragging. */
+const TOUCH_START = 6;
 
 const describe = (percent: number) =>
   site.build.compare.position.replace("{percent}", String(Math.round(percent)));
@@ -33,13 +38,18 @@ function Shot({ version, label, alt }: Screenshot & { version: "before" | "after
 }
 
 /**
- * The old and the new site on top of each other. An invisible range input on top
- * takes the mouse, touch and keys. Without JavaScript, the CSS shows both in full.
+ * The old and the new site on top of each other. A mouse or finger can drag from
+ * anywhere on the picture. An invisible range input takes the keys and speaks to
+ * screen readers: Safari on iPhone only drags a range input by its handle, so it
+ * does not get the touches. Without JavaScript, the CSS shows both in full.
  */
 export default function Compare() {
   const { before, after, aria, position } = site.build.compare;
   const card = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
+  const place = useRef({ left: 0, width: 1 });
+  const drag = useRef<{ id: number; x: number; y: number; moving: boolean } | null>(null);
 
   function show() {
     const percent = Number(input.current!.value);
@@ -47,12 +57,71 @@ export default function Compare() {
     input.current!.setAttribute("aria-valuetext", describe(percent));
   }
 
-  // The browser may have put back an earlier position before React started.
-  useEffect(show, []);
+  /** Whoever moves it no longer needs the hint. */
+  function moved() {
+    card.current!.classList.remove("nudge");
+    show();
+  }
+
+  function moveTo(x: number) {
+    const { left, width } = place.current;
+    input.current!.value = String(clamp01((x - left) / width) * 100);
+    moved();
+  }
+
+  function onPointerDown(event: PointerEvent) {
+    if (!event.isPrimary || event.button !== 0) return;
+    const isTouch = event.pointerType === "touch";
+    drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY, moving: !isTouch };
+    // A finger may be about to scroll the page, so it moves nothing yet.
+    if (isTouch) return;
+    frame.current!.setPointerCapture(event.pointerId);
+    input.current!.focus({ preventScroll: true });
+    moveTo(event.clientX);
+  }
+
+  function onPointerMove(event: PointerEvent) {
+    const start = drag.current;
+    if (start?.id !== event.pointerId) return;
+    if (!start.moving) {
+      const across = Math.abs(event.clientX - start.x);
+      if (across < TOUCH_START || across < Math.abs(event.clientY - start.y)) return;
+      start.moving = true;
+    }
+    moveTo(event.clientX);
+  }
+
+  function onPointerUp(event: PointerEvent) {
+    if (drag.current?.id !== event.pointerId) return;
+    drag.current = null;
+    // Also puts it where someone taps.
+    moveTo(event.clientX);
+  }
+
+  useEffect(() => {
+    // The browser may have put back an earlier position before React started.
+    show();
+    return onMeasure(() => {
+      const { left, width } = frame.current!.getBoundingClientRect();
+      place.current = { left, width };
+    });
+  }, []);
 
   return (
     <div ref={card} className="compare">
-      <div className="compare-frame">
+      <div
+        ref={frame}
+        className="compare-frame"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        // The browser takes over when the finger scrolls the page.
+        onPointerCancel={() => {
+          drag.current = null;
+        }}
+        // Otherwise the browser drags the picture itself, and takes the focus off the slider.
+        onMouseDown={(event) => event.preventDefault()}
+      >
         <Shot version="before" {...before} />
         <Shot version="after" {...after} />
         <div className="compare-line" aria-hidden="true">
@@ -60,7 +129,7 @@ export default function Compare() {
             <path d="M9 7l-5 5 5 5M15 7l5 5-5 5" />
           </svg>
         </div>
-        {/* "any" drags smoothly, and still moves by 1% per arrow key. */}
+        {/* "any" allows every position, and still moves by 1% per arrow key. */}
         <input
           ref={input}
           type="range"
@@ -70,11 +139,7 @@ export default function Compare() {
           defaultValue={START}
           aria-label={aria}
           aria-valuetext={position.replace("{percent}", String(START))}
-          onChange={() => {
-            // Whoever moves it no longer needs the hint.
-            card.current!.classList.remove("nudge");
-            show();
-          }}
+          onChange={moved}
         />
       </div>
     </div>

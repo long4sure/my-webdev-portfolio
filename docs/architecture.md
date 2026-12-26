@@ -107,4 +107,6 @@ The opening sequence is CSS only. It never blocks clicks and clears by itself.
 - No loops that run all the time. Ask for a frame only while something moves.
 - Give images a `width` and `height`, so nothing shifts when they load.
 - Load code for rare extras when it is needed, as the terminal does.
-- Preload only the fonts seen at the top of the page. The italic one loads when it is needed.
+- Preload only the fonts seen at the top of the page. [`fonts.ts`](../src/app/fonts.ts) decides that.
+- Keep large drawings out of the HTML. Next.js writes the page's content into it twice. The tool logos are in `tool-logos.svg`, which [`route.ts`](../src/app/tool-logos.svg/route.ts) makes during the build.
+- Paint the headline at once. It is in place behind the opening sequence and only goes down when its turn to rise comes.
