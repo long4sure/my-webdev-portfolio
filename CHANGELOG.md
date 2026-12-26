@@ -4,6 +4,12 @@ This project uses [semantic versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-26
+
+### Added
+
+- Google Search Console verification file.
+
 ## [2.0.0] - 2026-12-26
 
 ### Added
