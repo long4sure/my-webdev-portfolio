@@ -25,7 +25,7 @@
   /* Space the floating bar takes at the top of the screen */
   --header-h: calc(var(--bar-gap) + var(--bar-h) + .4rem);
 
-  --display: var(--font-bricolage), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: var(--font-bricolage-accents), var(--font-bricolage), "Bricolage Stand-in", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --text: var(--font-source-serif), Georgia, "Times New Roman", serif;
 
   color-scheme: light;
@@ -96,6 +96,11 @@ img { max-width: 100%; }
 a { color: inherit; }
 a:focus-visible { outline: 3px solid var(--branch); outline-offset: 3px; border-radius: 4px; }
 h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
+h1, h2 { font-family: var(--font-bricolage-accents), var(--font-bricolage), "Bricolage Narrow Stand-in", system-ui, sans-serif; }
+
+/* Shown until Bricolage Grotesque is in. As wide and as tall, so the page does not jump when it arrives. */
+@font-face { font-family: "Bricolage Stand-in"; src: local("Arial"), local("Roboto"); size-adjust: 103%; ascent-override: 90.3%; descent-override: 26.2%; line-gap-override: 0%; }
+@font-face { font-family: "Bricolage Narrow Stand-in"; src: local("Arial"), local("Roboto"); size-adjust: 73%; ascent-override: 127.4%; descent-override: 37%; line-gap-override: 0%; }
 
 /* ============ Living background ============ */
 html { background: var(--bg); transition: background-color .4s ease; }
@@ -261,8 +266,8 @@ body::before {
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(3.75rem, 6.5vw, 5.5rem); }
 .hero-grid > * { grid-column: 1; }
 .hero-intro { font-size: 1.25rem; color: var(--muted); max-width: 34rem; margin: 2rem 0 0; }
-.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem clamp(.9rem, 2.4vw, 2.25rem); max-width: 34rem; list-style: none; margin: 1.9rem 0 0; padding: 0; font-family: var(--display); }
-.stat-number { display: block; font-weight: 770; font-variation-settings: "wdth" 80; font-variant-numeric: tabular-nums; font-size: 2.1rem; line-height: 1.1; letter-spacing: -.01em; color: var(--branch); }
+.stats, .results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem clamp(.9rem, 2.4vw, 2.25rem); max-width: 34rem; list-style: none; margin: 1.9rem 0 0; padding: 0; font-family: var(--display); }
+.stat-number, .result-number { display: block; font-weight: 770; font-variation-settings: "wdth" 80; font-variant-numeric: tabular-nums; font-size: 2.1rem; line-height: 1.1; letter-spacing: -.01em; color: var(--branch); }
 .stat-label { display: block; margin-top: .25rem; font-size: .9rem; line-height: 1.35; color: var(--muted); }
 
 /* Portrait with an offset outline and floating badges */
@@ -296,9 +301,10 @@ body::before {
 .cue-line { width: 1.5px; height: 2.4rem; background: currentColor; transform-origin: top; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero h1 .ln-in { transform: translateY(112%) rotate(4deg); transform-origin: left bottom; animation: lnUp 1.1s cubic-bezier(.16, .9, .2, 1) forwards; animation-delay: var(--boot); }
-  .hero h1 .ln:nth-child(2) .ln-in { animation-delay: calc(var(--boot) + .1s); }
-  .hero h1 .ln:nth-child(3) .ln-in { animation-delay: calc(var(--boot) + .2s); }
+  /* The headline is already in place behind the opening sequence, so the browser paints it at once. It goes down only when its turn comes. */
+  .hero h1 .ln-in { transform-origin: left bottom; animation: lnDown var(--wait, 0s) var(--boot), lnRise 1.1s cubic-bezier(.16, .9, .2, 1) calc(var(--boot) + var(--wait, 0s)); }
+  .hero h1 .ln:nth-child(2) { --wait: .1s; }
+  .hero h1 .ln:nth-child(3) { --wait: .2s; }
   .hero-intro, .stats, .portrait, .cue { opacity: 0; animation: fade .8s forwards; animation-delay: calc(var(--boot) + .6s); }
   .badges li { animation: float 4s ease-in-out infinite; }
   .badges li:nth-child(2) { animation-delay: .8s; }
@@ -306,7 +312,8 @@ body::before {
   .badges li:nth-child(4) { animation-delay: 2.2s; }
   .cue-line { animation: drip 2.2s 1.4s ease-in-out infinite; }
 }
-@keyframes rise { to { opacity: 1; transform: none; } }
+@keyframes lnDown { from, to { transform: translateY(112%) rotate(4deg); } }
+@keyframes lnRise { from { transform: translateY(112%) rotate(4deg); } }
 @keyframes float { 50% { transform: translateY(-7px); } }
 @keyframes fade { to { opacity: 1; } }
 @keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
@@ -333,7 +340,7 @@ body::before {
 @media (max-width: 860px) { .project-grid { grid-template-columns: 1fr; gap: 2rem; } }
 
 /* ============ Illustrations ============ */
-.illo { margin: 0 0 1.5rem; padding: .75rem; background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); border-radius: 14px; }
+.illo, .compare { margin: 0 0 1.5rem; padding: .75rem; background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); border-radius: 14px; }
 .illo svg { display: block; width: 100%; height: auto; overflow: visible; }
 .illo figcaption { font-family: var(--display); font-size: .9rem; color: var(--muted); padding: .6rem .25rem 0; }
 .il-frame { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
@@ -611,13 +618,46 @@ html.no-boot .boot { display: none; }
 .timeline li:last-child::before { background: var(--branch); border-color: var(--branch); }
 .timeline .when { font-family: var(--display); font-size: .9rem; color: var(--muted); }
 .timeline .what { font-family: var(--display); font-weight: 650; font-size: 1.2rem; line-height: 1.3; margin: .2rem 0 .3rem; }
-.timeline .where { color: var(--muted); font-size: 1rem; line-height: 1.5; }
+.timeline .where { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.5; }
 @media (max-width: 700px) {
   .timeline { grid-template-columns: 1fr; }
   .timeline li { border-top: 0; border-left: 2px solid var(--ink); padding: 0 0 1.75rem 1.4rem; }
   .timeline li::before { left: -7px; top: 0; }
   .timeline li:last-child { padding-bottom: 0; }
 }
+
+/* ============ This site: before and after ============ */
+/* --at is where the handle is, --nudge the small move that shows it can be dragged */
+@property --nudge { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+.compare { max-width: 60rem; margin: 2.75rem 0 0; }
+.compare:has(input:focus-visible) { outline: 3px solid var(--branch); outline-offset: 3px; }
+.compare-frame { --shown: calc(var(--at, 50%) + var(--nudge)); position: relative; overflow: hidden; border-radius: 8px; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.shot { margin: 0; }
+.shot-in { position: relative; }
+/* The shape is fixed, because the smaller files are rounded to whole pixels */
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
+.shot figcaption { position: absolute; bottom: .75rem; right: .75rem; padding: .2rem .7rem; border-radius: 999px; background: rgb(4 4 24 / .82); border: 1px solid rgb(238 238 255 / .35); color: #EEEEFF; font-family: var(--display); font-size: .88rem; font-weight: 600; line-height: 1.4; }
+.shot.before figcaption { right: auto; left: .75rem; }
+/* The old site is a window that slides over the new one, while the picture in it stays put */
+.shot.before { position: absolute; inset: 0; z-index: 1; overflow: hidden; transform: translateX(calc(var(--shown) - 100%)); }
+.shot.before .shot-in { transform: translateX(calc(100% - var(--shown))); }
+.compare-line { position: absolute; inset: 0; z-index: 2; transform: translateX(var(--shown)); pointer-events: none; }
+.compare-line::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1.5px; width: 3px; background: #EEEEFF; }
+.compare-line svg { position: absolute; left: -24px; top: calc(50% - 24px); width: 48px; height: 48px; padding: 11px; border-radius: 50%; background: var(--branch); border: 3px solid #EEEEFF; color: var(--bg); }
+/* For keys and screen readers. The frame takes the mouse and touch. */
+.compare input { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.results { margin-top: 3rem; }
+@media (max-width: 520px) { .compare { max-width: 22rem; } .shot img { aspect-ratio: 13 / 24; } }
+@media (prefers-reduced-motion: no-preference) { .compare.nudge .compare-frame { animation: nudge 1.2s .3s cubic-bezier(.4, 0, .3, 1); } }
+@keyframes nudge { 45% { --nudge: -7%; } }
+@media (scripting: none) {
+  .compare-line, .compare input { display: none; }
+  .compare-frame { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; overflow: visible; cursor: auto; }
+  .shot.before { position: static; transform: none; }
+  .shot.before .shot-in { transform: none; }
+  .shot img { border-radius: 8px; }
+}
+@media (scripting: none) and (max-width: 520px) { .compare-frame { grid-template-columns: 1fr; } }
 
 /* ============ Bug hunt ============ */
 /* The bugs sit in the chapters' padding, which is at least 5rem and always empty */

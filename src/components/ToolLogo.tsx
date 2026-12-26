@@ -17,7 +17,7 @@ interface Logo {
  * are official paths from Simple Icons 16.41.0 (simpleicons.org). The logos are
  * trademarks of their owners.
  */
-const LOGOS: Record<string, Logo> = {
+export const LOGOS: Record<string, Logo> = {
   "Next.js": {
     d: "M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z",
   },
@@ -103,7 +103,13 @@ const MONOGRAMS: Record<string, string> = {
   WSL2: "WSL",
 };
 
-/** Small decorative logo that goes before a tool's name. */
+/** The logo's name in the shared file, such as "claude-code". */
+export const logoId = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+/**
+ * Small decorative logo that goes before a tool's name. The shapes are in
+ * one file of their own, src/app/tool-logos.svg, so the page itself stays small.
+ */
 export default function ToolLogo({ name }: { name: string }) {
   const logo = LOGOS[name];
   if (!logo) {
@@ -118,9 +124,7 @@ export default function ToolLogo({ name }: { name: string }) {
       aria-hidden="true"
       style={{ "--logo-light": logo.light, "--logo-dark": logo.dark } as CSSProperties}
     >
-      {logo.back && <path d="M1 1h22v22H1z" fill={logo.back} />}
-      <path d={logo.d} />
-      {logo.second && <path d={logo.second.d} fill={logo.second.fill} />}
+      <use href={`/tool-logos.svg#${logoId(name)}`} />
     </svg>
   );
 }

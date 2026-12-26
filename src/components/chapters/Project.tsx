@@ -13,7 +13,7 @@ export default function Project({ id, index }: Props) {
   const project = site.projects[index];
 
   return (
-    <section id={id} className="chapter project" data-project={index} data-chapter={project.name}>
+    <section id={id} className="chapter project" data-chapter={project.name}>
       {id === "conversions" && <Bug id="conversions" />}
       <div className="meta">
         <span className="tag" data-commit="">{project.tag}</span>

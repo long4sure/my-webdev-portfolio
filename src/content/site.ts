@@ -70,6 +70,28 @@ export interface Process {
   steps: TextItem[];
 }
 
+export interface Screenshot {
+  /** Shown on the picture. */
+  label: string;
+  alt: string;
+}
+
+export interface Build {
+  title: string;
+  intro: string;
+  compare: {
+    before: Screenshot;
+    after: Screenshot;
+    /** Name of the slider, for screen readers. */
+    aria: string;
+    /** Its position, for screen readers. {percent} is how much of the old site shows. */
+    position: string;
+  };
+  steps: TextItem[];
+  results: { value: number; label: string }[];
+  links: ContactLink[];
+}
+
 export interface ToolGroup {
   name: string;
   items: string[];
@@ -148,6 +170,10 @@ export interface Meta {
 /** Facts about me for search engines, as structured data. */
 export interface Person {
   name: string;
+  givenName: string;
+  familyName: string;
+  /** Only facts that the page shows too. */
+  description: string;
   image: string;
   jobTitle: string;
   employer: string;
@@ -171,6 +197,7 @@ export interface ChapterNames {
   about: string;
   value: string;
   process: string;
+  build: string;
   toolbox: string;
   contact: string;
 }
@@ -280,6 +307,7 @@ export interface SiteContent {
   value: Value;
   projects: Project[];
   process: Process;
+  build: Build;
   toolbox: Toolbox;
   contact: Contact;
   extras: Extras;
@@ -298,6 +326,9 @@ export const site: SiteContent = {
 
   person: {
     name: "Jerome Misa",
+    givenName: "Jerome",
+    familyName: "Misa",
+    description: "Frontend and fullstack developer at Phoenix Evolution, based in Calamba City, Philippines. He graduated in June 2026 with a BS in Information Technology from San Sebastian College – Recoletos, Canlubang.",
     image: "/images/jerome-misa-960.webp",
     jobTitle: "Frontend and Fullstack Developer",
     employer: "Phoenix Evolution",
@@ -318,6 +349,7 @@ export const site: SiteContent = {
     about: "About me",
     value: "What I do",
     process: "How I work",
+    build: "This site",
     toolbox: "Toolbox",
     contact: "Contact",
   },
@@ -375,7 +407,7 @@ export const site: SiteContent = {
   about: {
     title: "About me",
     since: "2026-06-15",
-    statement: "I graduated in June 2026 and joined Phoenix Evolution the same month. Since then I’ve worked across four production systems: a payments dashboard, an insurance platform, an ad-conversion API and client reporting. I write things down, I ship in small steps, and when something is wrong I stop and fix it.",
+    statement: "I’m a frontend and fullstack developer from Calamba City, Philippines. I graduated in June 2026 and joined Phoenix Evolution the same month. Since then I’ve worked across four production systems: a payments dashboard, an insurance platform, an ad-conversion API and client reporting. I write things down, I ship in small steps, and when something is wrong I stop and fix it.",
     photos: [
       { file: "graduation-stage", alt: "Jerome on stage in a graduation cap and gown, holding a red San Sebastian College diploma folder" },
       { file: "graduation-seated", alt: "Jerome seated at the graduation ceremony in a black gown and red stole, looking to the side" },
@@ -482,6 +514,32 @@ export const site: SiteContent = {
       { title: "Build with Claude Code", text: "Implementation in VS Code, one step at a time." },
       { title: "Review and commit", text: "I read every change, test it, and commit it with a clear message." },
       { title: "One pull request per task", text: "Pushed to the task branch, reviewed by the team, merged when it’s right." },
+    ],
+  },
+
+  build: {
+    title: "This site, before and after",
+    intro: "My first portfolio was plain HTML, CSS and JavaScript, made while I was a student. I rebuilt it with the same process I use at work. Drag the handle to compare them.",
+    compare: {
+      before: { label: "Before", alt: "The first version: my name in wide letters, a short introduction and my portrait on a dark starry page" },
+      after: { label: "After", alt: "This site in its dark theme: the headline “I’m Jerome Misa. I build the software a business runs on.” and my portrait" },
+      aria: "Compare the first version with this site",
+      position: "{percent}% before",
+    },
+    steps: [
+      { title: "First version", text: "HTML, CSS and JavaScript, launched in 2026." },
+      { title: "Prototype", text: "The story and motion, worked out with Claude before any real code." },
+      { title: "Rebuild", text: "Next.js and TypeScript, one small reviewed step at a time." },
+      { title: "Launch", text: "Tested, documented and deployed automatically." },
+    ],
+    results: [
+      { value: 100, label: "SEO in Lighthouse" },
+      { value: 100, label: "best practices in Lighthouse" },
+      { value: 0, label: "animation libraries" },
+    ],
+    links: [
+      { label: "See the code", href: "https://github.com/long4sure/my-webdev-portfolio", external: true },
+      { label: "Read the changelog", href: "https://github.com/long4sure/my-webdev-portfolio/blob/main/CHANGELOG.md", external: true },
     ],
   },
 
