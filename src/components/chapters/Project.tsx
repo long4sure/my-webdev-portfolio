@@ -1,3 +1,4 @@
+import Bug from "@/components/Bug";
 import Illustration from "@/components/Illustration";
 import { site } from "@/content/site";
 
@@ -13,6 +14,7 @@ export default function Project({ id, index }: Props) {
 
   return (
     <section id={id} className="chapter project" data-project={index} data-chapter={project.name}>
+      {id === "conversions" && <Bug id="conversions" />}
       <div className="meta">
         <span className="tag" data-commit="">{project.tag}</span>
         <span>{`${labels.projectFor} ${project.clientName || project.context}`}</span>

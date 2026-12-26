@@ -1,6 +1,7 @@
 import Background from "@/components/Background";
 import Boot from "@/components/Boot";
 import CommandPalette from "@/components/CommandPalette";
+import Extras from "@/components/Extras";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ScrollEffects from "@/components/ScrollEffects";
@@ -40,6 +41,7 @@ export default function Home() {
         </div>
       </main>
       <Footer />
+      <Extras />
       <ScrollEffects />
     </>
   );

@@ -1,3 +1,4 @@
+import FooterExtras from "@/components/FooterExtras";
 import LocalTime from "@/components/LocalTime";
 import { site } from "@/content/site";
 import { MAIN_CHAPTERS } from "@/lib/chapters";
@@ -53,7 +54,10 @@ export default function Footer() {
           <Name className="name-solid" />
         </div>
       </div>
-      <p className="copyright">{labels.footer.replace("{year}", year)}</p>
+      <div className="footer-bottom">
+        <p className="copyright">{labels.footer.replace("{year}", year)}</p>
+        <FooterExtras />
+      </div>
     </footer>
   );
 }

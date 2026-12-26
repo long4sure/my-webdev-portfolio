@@ -1,3 +1,4 @@
+import Bug from "@/components/Bug";
 import { site } from "@/content/site";
 
 export default function Value() {
@@ -15,6 +16,7 @@ export default function Value() {
           </div>
         ))}
       </div>
+      <Bug id="value" />
     </section>
   );
 }

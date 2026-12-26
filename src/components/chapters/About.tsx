@@ -1,5 +1,6 @@
 import { Fragment, type CSSProperties } from "react";
 import AboutPhotos from "@/components/AboutPhotos";
+import Bug from "@/components/Bug";
 import MonthsText from "@/components/MonthsText";
 import { site } from "@/content/site";
 import { monthsSince } from "@/lib/months";
@@ -36,6 +37,7 @@ export default function About() {
           </li>
         ))}
       </ol>
+      <Bug id="about" />
     </section>
   );
 }

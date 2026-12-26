@@ -1,3 +1,4 @@
+import Bug from "@/components/Bug";
 import ContactForm from "@/components/ContactForm";
 import { site } from "@/content/site";
 
@@ -28,6 +29,7 @@ export default function Contact() {
         </p>
       </div>
       <ContactForm form={contact.form} />
+      <Bug id="contact" />
     </section>
   );
 }

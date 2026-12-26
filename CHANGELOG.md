@@ -26,6 +26,9 @@ This project uses [semantic versioning](https://semver.org/).
 - Tech logos on most Toolbox chips, with a soft highlight on hover.
 - "How I work" stays on screen on wide windows while its steps light up one by one and the branch graph fills in. It also fits short laptop screens, and the waiting steps stay readable.
 - Mouse effects: a ring that follows the cursor, buttons that lean towards it, tilting illustration cards and portrait, and headline letters that lift. They are off on touch screens and with reduced motion.
+- Bug hunt: five small bugs hide in the chapters. Squashing them shows the progress, and a card with confetti after the fifth. The progress is saved in the browser.
+- Small terminal with its own commands, opened from the command menu, the footer or the backtick key.
+- The tab title asks visitors to come back while they are on another tab.
 - Contact form that sends to Formspree, checks the fields first, keeps what was typed if sending fails, and still works without JavaScript.
 
 ### Changed

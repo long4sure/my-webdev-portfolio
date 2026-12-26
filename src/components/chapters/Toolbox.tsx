@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import Bug from "@/components/Bug";
 import ToolLogo from "@/components/ToolLogo";
 import { site } from "@/content/site";
 
@@ -43,6 +44,7 @@ export default function Toolbox() {
           </div>
         ))}
       </div>
+      <Bug id="toolbox" />
     </section>
   );
 }

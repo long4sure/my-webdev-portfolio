@@ -2,9 +2,10 @@
 
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { site } from "@/content/site";
-import { isMenuOpen, setMenuOpen, subscribeToMenu } from "@/lib/menu";
+import { isMenuOpen, setMenuOpen, setTerminalOpen, subscribeToMenu } from "@/lib/menu";
 import { getCurrentChapterId } from "@/lib/scroll/chapterStatus";
 import { toggleTheme } from "@/lib/theme";
+import { showToast } from "@/lib/toast";
 
 const LIST_ID = "menu-list";
 const optionId = (index: number) => `menu-option-${index}`;
@@ -25,7 +26,7 @@ function goToChapter(id: string) {
   else location.hash = id;
 }
 
-function buildItems(notify: (message: string) => void): MenuItem[] {
+function buildItems(): MenuItem[] {
   const { contact, labels } = site;
   const items: MenuItem[] = [];
 
@@ -46,7 +47,7 @@ function buildItems(notify: (message: string) => void): MenuItem[] {
       run: async () => {
         try {
           await navigator.clipboard.writeText(email.text);
-          notify(labels.emailCopied);
+          showToast(labels.emailCopied);
         } catch {
           location.href = email.href;
         }
@@ -64,14 +65,14 @@ function buildItems(notify: (message: string) => void): MenuItem[] {
   }
 
   items.push({ label: labels.menuSwitchTheme, kind: labels.menuAction, run: toggleTheme });
+  items.push({ label: labels.menuOpenTerminal, kind: labels.menuAction, run: () => setTerminalOpen(true) });
   return items;
 }
 
-function MenuDialog({ notify }: { notify: (message: string) => void }) {
+function MenuDialog() {
   const { labels } = site;
   const list = useRef<HTMLUListElement>(null);
-  const [returnFocus] = useState(() => document.activeElement as HTMLElement | null);
-  const [items] = useState(() => buildItems(notify));
+  const [items] = useState(buildItems);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(() =>
     Math.max(0, items.findIndex(({ chapterId }) => chapterId === getCurrentChapterId())),
@@ -80,11 +81,7 @@ function MenuDialog({ notify }: { notify: (message: string) => void }) {
   const search = query.trim().toLowerCase();
   const matches = items.filter(({ label }) => label.toLowerCase().includes(search));
 
-  function close() {
-    // Without preventScroll, this could pull the page back while it moves to a chapter.
-    returnFocus?.focus({ preventScroll: true });
-    setMenuOpen(false);
-  }
+  const close = () => setMenuOpen(false);
 
   function run(item: MenuItem | undefined) {
     if (!item) return;
@@ -175,11 +172,9 @@ function MenuDialog({ notify }: { notify: (message: string) => void }) {
   );
 }
 
-/** Command menu (Ctrl or Cmd + K, or the header button) and the toast it uses. */
+/** Command menu (Ctrl or Cmd + K, or the header button). */
 export default function CommandPalette() {
   const open = useSyncExternalStore(subscribeToMenu, isMenuOpen, () => false);
-  const [toast, setToast] = useState({ message: "", visible: false });
-  const toastTimer = useRef(0);
 
   useEffect(() => {
     const onShortcut = (event: KeyboardEvent) => {
@@ -188,24 +183,8 @@ export default function CommandPalette() {
       setMenuOpen(!isMenuOpen());
     };
     document.addEventListener("keydown", onShortcut);
-    return () => {
-      document.removeEventListener("keydown", onShortcut);
-      clearTimeout(toastTimer.current);
-    };
+    return () => document.removeEventListener("keydown", onShortcut);
   }, []);
 
-  function notify(message: string) {
-    setToast({ message, visible: true });
-    clearTimeout(toastTimer.current);
-    toastTimer.current = window.setTimeout(() => setToast({ message, visible: false }), 1800);
-  }
-
-  return (
-    <>
-      {open && <MenuDialog notify={notify} />}
-      <div className={toast.visible ? "toast show" : "toast"} role="status" aria-live="polite">
-        {toast.message}
-      </div>
-    </>
-  );
+  return open && <MenuDialog />;
 }

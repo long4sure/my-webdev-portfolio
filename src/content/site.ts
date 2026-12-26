@@ -176,6 +176,7 @@ export interface Labels {
   /** Goes before a contact link's label, as in "Open GitHub". */
   menuOpenLink: string;
   menuSwitchTheme: string;
+  menuOpenTerminal: string;
   menuNoResults: string;
   emailCopied: string;
   /** Goes before the client name or context, as in "For an insurance company". */
@@ -193,6 +194,56 @@ export interface Labels {
   footer: string;
 }
 
+/** The chapters a bug hides in. */
+export type BugId = "about" | "value" | "conversions" | "toolbox" | "contact";
+
+export interface BugHunt {
+  /** {count} and {total} are filled in. */
+  progress: string;
+  /** Shown by the terminal, for the next bug to find. */
+  hints: Record<BugId, string>;
+  finaleTitle: string;
+  finaleText: string;
+  release: string;
+  released: string;
+  dismiss: string;
+}
+
+export interface Terminal {
+  open: string;
+  key: string;
+  aria: string;
+  title: string;
+  close: string;
+  inputAria: string;
+  prompt: string;
+  welcome: string;
+  /** Shown when its code cannot be loaded. */
+  loadFailed: string;
+  /** What `help` lists. */
+  help: { command: string; text: string }[];
+  /** {theme} is the new theme's name. */
+  theme: string;
+  themeDark: string;
+  themeLight: string;
+  allBugsSquashed: string;
+  coffee: string;
+  sudo: string;
+  sudoCoffee: string;
+  coffeeCup: string;
+  /** {command} is what was typed. */
+  unknown: string;
+}
+
+/** Playful extras that are not part of the story. */
+export interface Extras {
+  bugs: BugHunt;
+  terminal: Terminal;
+  /** Tab titles while the visitor is on another tab. */
+  awayTitle: string;
+  awayTitleNoBugs: string;
+}
+
 export interface SiteContent {
   meta: Meta;
   chapters: ChapterNames;
@@ -204,6 +255,7 @@ export interface SiteContent {
   process: Process;
   toolbox: Toolbox;
   contact: Contact;
+  extras: Extras;
 }
 
 export const site: SiteContent = {
@@ -241,6 +293,7 @@ export const site: SiteContent = {
     menuCopyEmail: "Copy email address",
     menuOpenLink: "Open",
     menuSwitchTheme: "Switch light or dark theme",
+    menuOpenTerminal: "Open terminal",
     menuNoResults: "Nothing matches. Try “contact” or “theme”.",
     emailCopied: "Email address copied",
     projectFor: "For",
@@ -425,5 +478,57 @@ export const site: SiteContent = {
         offline: "Network error. Please check your connection and try again.",
       },
     },
+  },
+
+  extras: {
+    bugs: {
+      progress: "{count} of {total} bugs squashed",
+      hints: {
+        about: "One was last seen where my timeline ends.",
+        value: "One is resting under the things I can do for your business.",
+        conversions: "One followed the ads and stopped just before that project begins.",
+        toolbox: "One crawled out from under the tools.",
+        contact: "One is waiting below the contact form.",
+      },
+      finaleTitle: "Senior Bug Squasher",
+      finaleText: "The site is now 100% bug free. Probably.",
+      release: "Release the bugs again",
+      released: "The bugs are back",
+      dismiss: "Close",
+    },
+    terminal: {
+      open: "Open terminal",
+      key: "`",
+      aria: "Terminal",
+      title: "jerome@portfolio",
+      close: "Close",
+      inputAria: "Type a command",
+      prompt: "$",
+      welcome: "Welcome. Type “help” to see what you can do here.",
+      loadFailed: "The terminal could not load. Please try again.",
+      help: [
+        { command: "help", text: "Show this list" },
+        { command: "whoami", text: "Who built this site" },
+        { command: "skills", text: "What I work with" },
+        { command: "projects", text: "What I have built" },
+        { command: "contact", text: "How to reach me" },
+        { command: "theme", text: "Switch between light and dark" },
+        { command: "bugs", text: "Bug hunt progress, and a hint" },
+        { command: "coffee", text: "Ask for coffee" },
+        { command: "clear", text: "Clear the screen" },
+        { command: "exit", text: "Close the terminal" },
+      ],
+      theme: "Switched to the {theme} theme.",
+      themeDark: "dark",
+      themeLight: "light",
+      allBugsSquashed: "No bugs left. You found them all.",
+      coffee: "I can’t just make you coffee. That needs “sudo make coffee”.",
+      sudo: "Nice try. You are not in the sudoers file, and this incident will be reported to my coffee mug.",
+      sudoCoffee: "Well, since you asked properly. Here you go.",
+      coffeeCup: "    ( (\n     ) )\n  .______.\n  |      |]\n  \\      /\n   `----'",
+      unknown: "I don’t know “{command}” yet. Try “help”.",
+    },
+    awayTitle: "Come back, there are bugs to squash",
+    awayTitleNoBugs: "Come back, the site misses you",
   },
 };
